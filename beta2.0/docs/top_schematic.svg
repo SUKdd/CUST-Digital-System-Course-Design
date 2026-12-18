@@ -1,306 +1,502 @@
-<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='760' viewBox='0 0 1600 760' font-family='Consolas, &#39;Microsoft YaHei&#39;, Arial, sans-serif'>
-<rect x='0' y='0' width='1600' height='760' fill='#ffffff'/>
-<text x='20' y='26' font-size='16' font-weight='bold' fill='#123'>多功能电子时钟 beta2.0 —— 顶层原理图（digital_clock.bdf，Quartus 自动生成的等效视图）</text>
-<line x1='192' y1='64' x2='228' y2='64' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='194' y='60' font-size='10' fill='#0b3d6e'>CLK</text>
-<line x1='192' y1='104' x2='228' y2='104' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='194' y='100' font-size='10' fill='#0b3d6e'>KEY0</text>
-<line x1='192' y1='128' x2='228' y2='128' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='194' y='124' font-size='10' fill='#0b3d6e'>KEY1</text>
-<line x1='192' y1='152' x2='228' y2='152' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='194' y='148' font-size='10' fill='#0b3d6e'>KEY2</text>
-<line x1='192' y1='176' x2='228' y2='176' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='194' y='172' font-size='10' fill='#0b3d6e'>KEY3</text>
-<line x1='192' y1='216' x2='228' y2='216' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='194' y='212' font-size='10' fill='#0b3d6e'>SW0</text>
-<line x1='192' y1='240' x2='228' y2='240' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='194' y='236' font-size='10' fill='#0b3d6e'>SW1</text>
-<line x1='1340' y1='196' x2='1304' y2='196' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='1306' y='192' font-size='10' fill='#0b3d6e'>HEX5[6..0]</text>
-<line x1='1340' y1='276' x2='1304' y2='276' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='1306' y='272' font-size='10' fill='#0b3d6e'>HEX4[6..0]</text>
-<line x1='1340' y1='356' x2='1304' y2='356' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='1306' y='352' font-size='10' fill='#0b3d6e'>HEX3[6..0]</text>
-<line x1='1340' y1='436' x2='1304' y2='436' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='1306' y='432' font-size='10' fill='#0b3d6e'>HEX2[6..0]</text>
-<line x1='1340' y1='516' x2='1304' y2='516' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='1306' y='512' font-size='10' fill='#0b3d6e'>HEX1[6..0]</text>
-<line x1='1340' y1='596' x2='1304' y2='596' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='1306' y='592' font-size='10' fill='#0b3d6e'>HEX0[6..0]</text>
-<line x1='1340' y1='686' x2='1304' y2='686' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='1306' y='682' font-size='10' fill='#0b3d6e'>ALARM_LED</text>
-<line x1='1340' y1='702' x2='1304' y2='702' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='1306' y='698' font-size='10' fill='#0b3d6e'>BEEP</text>
-<line x1='198' y1='64' x2='234' y2='64' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='200' y='60' font-size='10' fill='#0b3d6e'>CLK</text>
-<line x1='198' y1='80' x2='234' y2='80' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='200' y='76' font-size='10' fill='#0b3d6e'>PAUSE</text>
-<line x1='418' y1='80' x2='454' y2='80' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='420' y='76' font-size='10' fill='#0b3d6e'>EN_100HZ</text>
-<line x1='418' y1='64' x2='454' y2='64' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='420' y='60' font-size='10' fill='#0b3d6e'>EN_1HZ</text>
-<line x1='418' y1='96' x2='454' y2='96' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='420' y='92' font-size='10' fill='#0b3d6e'>TONE</text>
-<line x1='458' y1='362' x2='494' y2='362' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='460' y='358' font-size='10' fill='#0b3d6e'>DIN_AM[7..0]</text>
-<line x1='458' y1='330' x2='494' y2='330' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='460' y='326' font-size='10' fill='#0b3d6e'>DIN_M[7..0]</text>
-<line x1='198' y1='298' x2='234' y2='298' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='200' y='294' font-size='10' fill='#0b3d6e'>AH[7..0]</text>
-<line x1='198' y1='234' x2='234' y2='234' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='200' y='230' font-size='10' fill='#0b3d6e'>KEY2</text>
-<line x1='458' y1='202' x2='494' y2='202' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='460' y='198' font-size='10' fill='#0b3d6e'>SW_RUN</text>
-<line x1='458' y1='346' x2='494' y2='346' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='460' y='342' font-size='10' fill='#0b3d6e'>DIN_AH[7..0]</text>
-<line x1='198' y1='186' x2='234' y2='186' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='200' y='182' font-size='10' fill='#0b3d6e'>CLK</text>
-<line x1='198' y1='250' x2='234' y2='250' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='200' y='246' font-size='10' fill='#0b3d6e'>KEY3</text>
-<line x1='198' y1='218' x2='234' y2='218' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='200' y='214' font-size='10' fill='#0b3d6e'>KEY1</text>
-<line x1='458' y1='314' x2='494' y2='314' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='460' y='310' font-size='10' fill='#0b3d6e'>DIN_H12[7..0]</text>
-<line x1='458' y1='186' x2='494' y2='186' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='460' y='182' font-size='10' fill='#0b3d6e'>PAUSE</text>
-<line x1='198' y1='266' x2='234' y2='266' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='200' y='262' font-size='10' fill='#0b3d6e'>H24[7..0]</text>
-<line x1='198' y1='314' x2='234' y2='314' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='200' y='310' font-size='10' fill='#0b3d6e'>AM[7..0]</text>
-<line x1='198' y1='202' x2='234' y2='202' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='200' y='198' font-size='10' fill='#0b3d6e'>KEY0</text>
-<line x1='458' y1='234' x2='494' y2='234' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='460' y='230' font-size='10' fill='#0b3d6e'>LOAD_H</text>
-<line x1='458' y1='282' x2='494' y2='282' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='460' y='278' font-size='10' fill='#0b3d6e'>LOAD_AM</text>
-<line x1='198' y1='282' x2='234' y2='282' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='200' y='278' font-size='10' fill='#0b3d6e'>MIN[7..0]</text>
-<line x1='458' y1='266' x2='494' y2='266' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='460' y='262' font-size='10' fill='#0b3d6e'>LOAD_AH</text>
-<line x1='458' y1='298' x2='494' y2='298' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='460' y='294' font-size='10' fill='#0b3d6e'>DIN_H[7..0]</text>
-<line x1='458' y1='218' x2='494' y2='218' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='460' y='214' font-size='10' fill='#0b3d6e'>SW_RESET</text>
-<line x1='458' y1='250' x2='494' y2='250' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='460' y='246' font-size='10' fill='#0b3d6e'>LOAD_M</text>
-<line x1='434' y1='436' x2='470' y2='436' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='436' y='432' font-size='10' fill='#0b3d6e'>AH[7..0]</text>
-<line x1='198' y1='500' x2='234' y2='500' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='200' y='496' font-size='10' fill='#0b3d6e'>DIN_AM[7..0]</text>
-<line x1='198' y1='452' x2='234' y2='452' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='200' y='448' font-size='10' fill='#0b3d6e'>LOAD_AH</text>
-<line x1='198' y1='468' x2='234' y2='468' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='200' y='464' font-size='10' fill='#0b3d6e'>DIN_AH[7..0]</text>
-<line x1='198' y1='436' x2='234' y2='436' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='200' y='432' font-size='10' fill='#0b3d6e'>CLK</text>
-<line x1='198' y1='484' x2='234' y2='484' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='200' y='480' font-size='10' fill='#0b3d6e'>LOAD_AM</text>
-<line x1='434' y1='452' x2='470' y2='452' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='436' y='448' font-size='10' fill='#0b3d6e'>AM[7..0]</text>
-<line x1='198' y1='586' x2='234' y2='586' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='200' y='582' font-size='10' fill='#0b3d6e'>CLK</text>
-<line x1='418' y1='586' x2='454' y2='586' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='420' y='582' font-size='10' fill='#0b3d6e'>SW_Q[23..0]</text>
-<line x1='198' y1='602' x2='234' y2='602' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='200' y='598' font-size='10' fill='#0b3d6e'>EN_100HZ</text>
-<line x1='198' y1='618' x2='234' y2='618' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='200' y='614' font-size='10' fill='#0b3d6e'>SW_RUN</text>
-<line x1='198' y1='634' x2='234' y2='634' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='200' y='630' font-size='10' fill='#0b3d6e'>SW_RESET</text>
-<line x1='712' y1='80' x2='748' y2='80' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='714' y='76' font-size='10' fill='#0b3d6e'>CO_SEC</text>
-<line x1='712' y1='64' x2='748' y2='64' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='714' y='60' font-size='10' fill='#0b3d6e'>SEC[7..0]</text>
-<line x1='508' y1='64' x2='544' y2='64' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='510' y='60' font-size='10' fill='#0b3d6e'>CLK</text>
-<line x1='508' y1='80' x2='544' y2='80' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='510' y='76' font-size='10' fill='#0b3d6e'>EN_1HZ</text>
-<line x1='712' y1='192' x2='748' y2='192' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='714' y='188' font-size='10' fill='#0b3d6e'>CO_MIN</text>
-<line x1='712' y1='176' x2='748' y2='176' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='714' y='172' font-size='10' fill='#0b3d6e'>MIN[7..0]</text>
-<line x1='508' y1='176' x2='544' y2='176' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='510' y='172' font-size='10' fill='#0b3d6e'>CLK</text>
-<line x1='508' y1='192' x2='544' y2='192' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='510' y='188' font-size='10' fill='#0b3d6e'>CO_SEC</text>
-<line x1='508' y1='224' x2='544' y2='224' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='510' y='220' font-size='10' fill='#0b3d6e'>DIN_M[7..0]</text>
-<line x1='508' y1='208' x2='544' y2='208' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='510' y='204' font-size='10' fill='#0b3d6e'>LOAD_M</text>
-<line x1='712' y1='288' x2='748' y2='288' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='714' y='284' font-size='10' fill='#0b3d6e'>H24[7..0]</text>
-<line x1='508' y1='288' x2='544' y2='288' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='510' y='284' font-size='10' fill='#0b3d6e'>CLK</text>
-<line x1='508' y1='304' x2='544' y2='304' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='510' y='300' font-size='10' fill='#0b3d6e'>CO_MIN</text>
-<line x1='508' y1='336' x2='544' y2='336' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='510' y='332' font-size='10' fill='#0b3d6e'>DIN_H[7..0]</text>
-<line x1='508' y1='320' x2='544' y2='320' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='510' y='316' font-size='10' fill='#0b3d6e'>LOAD_H</text>
-<line x1='712' y1='400' x2='748' y2='400' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='714' y='396' font-size='10' fill='#0b3d6e'>H12[7..0]</text>
-<line x1='508' y1='400' x2='544' y2='400' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='510' y='396' font-size='10' fill='#0b3d6e'>CLK</text>
-<line x1='508' y1='416' x2='544' y2='416' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='510' y='412' font-size='10' fill='#0b3d6e'>CO_MIN</text>
-<line x1='508' y1='448' x2='544' y2='448' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='510' y='444' font-size='10' fill='#0b3d6e'>DIN_H12[7..0]</text>
-<line x1='508' y1='432' x2='544' y2='432' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='510' y='428' font-size='10' fill='#0b3d6e'>LOAD_H</text>
-<line x1='508' y1='532' x2='544' y2='532' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='510' y='528' font-size='10' fill='#0b3d6e'>H12[7..0]</text>
-<line x1='508' y1='516' x2='544' y2='516' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='510' y='512' font-size='10' fill='#0b3d6e'>H24[7..0]</text>
-<line x1='712' y1='516' x2='748' y2='516' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='714' y='512' font-size='10' fill='#0b3d6e'>HOUR[7..0]</text>
-<line x1='508' y1='548' x2='544' y2='548' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='510' y='544' font-size='10' fill='#0b3d6e'>SW0</text>
-<line x1='508' y1='652' x2='544' y2='652' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='510' y='648' font-size='10' fill='#0b3d6e'>MIN[7..0]</text>
-<line x1='508' y1='668' x2='544' y2='668' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='510' y='664' font-size='10' fill='#0b3d6e'>AH[7..0]</text>
-<line x1='720' y1='636' x2='756' y2='636' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='722' y='632' font-size='10' fill='#0b3d6e'>EQ_SIG</text>
-<line x1='508' y1='684' x2='544' y2='684' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='510' y='680' font-size='10' fill='#0b3d6e'>AM[7..0]</text>
-<line x1='508' y1='636' x2='544' y2='636' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='510' y='632' font-size='10' fill='#0b3d6e'>HOUR[7..0]</text>
-<line x1='768' y1='264' x2='804' y2='264' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='770' y='260' font-size='10' fill='#0b3d6e'>SW_Q[23..0]</text>
-<line x1='768' y1='232' x2='804' y2='232' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='770' y='228' font-size='10' fill='#0b3d6e'>MIN[7..0]</text>
-<line x1='768' y1='280' x2='804' y2='280' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='770' y='276' font-size='10' fill='#0b3d6e'>SW1</text>
-<line x1='996' y1='216' x2='1032' y2='216' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='998' y='212' font-size='10' fill='#0b3d6e'>D5[3..0]</text>
-<line x1='996' y1='280' x2='1032' y2='280' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='998' y='276' font-size='10' fill='#0b3d6e'>D1[3..0]</text>
-<line x1='996' y1='264' x2='1032' y2='264' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='998' y='260' font-size='10' fill='#0b3d6e'>D2[3..0]</text>
-<line x1='768' y1='248' x2='804' y2='248' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='770' y='244' font-size='10' fill='#0b3d6e'>SEC[7..0]</text>
-<line x1='996' y1='296' x2='1032' y2='296' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='998' y='292' font-size='10' fill='#0b3d6e'>D0[3..0]</text>
-<line x1='996' y1='248' x2='1032' y2='248' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='998' y='244' font-size='10' fill='#0b3d6e'>D3[3..0]</text>
-<line x1='768' y1='216' x2='804' y2='216' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='770' y='212' font-size='10' fill='#0b3d6e'>HOUR[7..0]</text>
-<line x1='996' y1='232' x2='1032' y2='232' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='998' y='228' font-size='10' fill='#0b3d6e'>D4[3..0]</text>
-<line x1='1248' y1='196' x2='1284' y2='196' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='1250' y='192' font-size='10' fill='#0b3d6e'>HEX5[6..0]</text>
-<line x1='1028' y1='196' x2='1064' y2='196' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='1030' y='192' font-size='10' fill='#0b3d6e'>D5[3..0]</text>
-<line x1='1248' y1='276' x2='1284' y2='276' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='1250' y='272' font-size='10' fill='#0b3d6e'>HEX4[6..0]</text>
-<line x1='1028' y1='276' x2='1064' y2='276' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='1030' y='272' font-size='10' fill='#0b3d6e'>D4[3..0]</text>
-<line x1='1248' y1='356' x2='1284' y2='356' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='1250' y='352' font-size='10' fill='#0b3d6e'>HEX3[6..0]</text>
-<line x1='1028' y1='356' x2='1064' y2='356' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='1030' y='352' font-size='10' fill='#0b3d6e'>D3[3..0]</text>
-<line x1='1248' y1='436' x2='1284' y2='436' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='1250' y='432' font-size='10' fill='#0b3d6e'>HEX2[6..0]</text>
-<line x1='1028' y1='436' x2='1064' y2='436' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='1030' y='432' font-size='10' fill='#0b3d6e'>D2[3..0]</text>
-<line x1='1248' y1='516' x2='1284' y2='516' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='1250' y='512' font-size='10' fill='#0b3d6e'>HEX1[6..0]</text>
-<line x1='1028' y1='516' x2='1064' y2='516' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='1030' y='512' font-size='10' fill='#0b3d6e'>D1[3..0]</text>
-<line x1='1248' y1='596' x2='1284' y2='596' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='1250' y='592' font-size='10' fill='#0b3d6e'>HEX0[6..0]</text>
-<line x1='1028' y1='596' x2='1064' y2='596' stroke='#0b4fa8' stroke-width='2.2'/>
-<text x='1030' y='592' font-size='10' fill='#0b3d6e'>D0[3..0]</text>
-<line x1='1216' y1='686' x2='1252' y2='686' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='1218' y='682' font-size='10' fill='#0b3d6e'>ALARM_LED</text>
-<line x1='1028' y1='702' x2='1064' y2='702' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='1030' y='698' font-size='10' fill='#0b3d6e'>TONE</text>
-<line x1='1216' y1='702' x2='1252' y2='702' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='1218' y='698' font-size='10' fill='#0b3d6e'>BEEP</text>
-<line x1='1028' y1='686' x2='1064' y2='686' stroke='#1b7a2f' stroke-width='1.2'/>
-<text x='1030' y='682' font-size='10' fill='#0b3d6e'>EQ_SIG</text>
-<rect x='16' y='56' width='176' height='16' fill='#fff3c4' stroke='#555' stroke-width='1'/>
-<text x='186' y='67' font-size='11' text-anchor='end' fill='#333'>INPUT</text><text x='21' y='66' font-size='8' fill='#777'>IN</text>
-<rect x='16' y='96' width='176' height='16' fill='#fff3c4' stroke='#555' stroke-width='1'/>
-<text x='186' y='107' font-size='11' text-anchor='end' fill='#333'>INPUT</text><text x='21' y='106' font-size='8' fill='#777'>IN</text>
-<rect x='16' y='120' width='176' height='16' fill='#fff3c4' stroke='#555' stroke-width='1'/>
-<text x='186' y='131' font-size='11' text-anchor='end' fill='#333'>INPUT</text><text x='21' y='130' font-size='8' fill='#777'>IN</text>
-<rect x='16' y='144' width='176' height='16' fill='#fff3c4' stroke='#555' stroke-width='1'/>
-<text x='186' y='155' font-size='11' text-anchor='end' fill='#333'>INPUT</text><text x='21' y='154' font-size='8' fill='#777'>IN</text>
-<rect x='16' y='168' width='176' height='16' fill='#fff3c4' stroke='#555' stroke-width='1'/>
-<text x='186' y='179' font-size='11' text-anchor='end' fill='#333'>INPUT</text><text x='21' y='178' font-size='8' fill='#777'>IN</text>
-<rect x='16' y='208' width='176' height='16' fill='#fff3c4' stroke='#555' stroke-width='1'/>
-<text x='186' y='219' font-size='11' text-anchor='end' fill='#333'>INPUT</text><text x='21' y='218' font-size='8' fill='#777'>IN</text>
-<rect x='16' y='232' width='176' height='16' fill='#fff3c4' stroke='#555' stroke-width='1'/>
-<text x='186' y='243' font-size='11' text-anchor='end' fill='#333'>INPUT</text><text x='21' y='242' font-size='8' fill='#777'>IN</text>
-<rect x='1340' y='188' width='176' height='16' fill='#d9f2d0' stroke='#555' stroke-width='1'/>
-<text x='1346' y='199' font-size='11' fill='#333'>OUTPUT</text><text x='1511' y='198' font-size='8' text-anchor='end' fill='#777'>OUT</text>
-<rect x='1340' y='268' width='176' height='16' fill='#d9f2d0' stroke='#555' stroke-width='1'/>
-<text x='1346' y='279' font-size='11' fill='#333'>OUTPUT</text><text x='1511' y='278' font-size='8' text-anchor='end' fill='#777'>OUT</text>
-<rect x='1340' y='348' width='176' height='16' fill='#d9f2d0' stroke='#555' stroke-width='1'/>
-<text x='1346' y='359' font-size='11' fill='#333'>OUTPUT</text><text x='1511' y='358' font-size='8' text-anchor='end' fill='#777'>OUT</text>
-<rect x='1340' y='428' width='176' height='16' fill='#d9f2d0' stroke='#555' stroke-width='1'/>
-<text x='1346' y='439' font-size='11' fill='#333'>OUTPUT</text><text x='1511' y='438' font-size='8' text-anchor='end' fill='#777'>OUT</text>
-<rect x='1340' y='508' width='176' height='16' fill='#d9f2d0' stroke='#555' stroke-width='1'/>
-<text x='1346' y='519' font-size='11' fill='#333'>OUTPUT</text><text x='1511' y='518' font-size='8' text-anchor='end' fill='#777'>OUT</text>
-<rect x='1340' y='588' width='176' height='16' fill='#d9f2d0' stroke='#555' stroke-width='1'/>
-<text x='1346' y='599' font-size='11' fill='#333'>OUTPUT</text><text x='1511' y='598' font-size='8' text-anchor='end' fill='#777'>OUT</text>
-<rect x='1340' y='678' width='176' height='16' fill='#d9f2d0' stroke='#555' stroke-width='1'/>
-<text x='1346' y='689' font-size='11' fill='#333'>OUTPUT</text><text x='1511' y='688' font-size='8' text-anchor='end' fill='#777'>OUT</text>
-<rect x='1340' y='694' width='176' height='16' fill='#d9f2d0' stroke='#555' stroke-width='1'/>
-<text x='1346' y='705' font-size='11' fill='#333'>OUTPUT</text><text x='1511' y='704' font-size='8' text-anchor='end' fill='#777'>OUT</text>
-<rect x='250' y='48' width='152' height='80' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
-<text x='255' y='61' font-size='12' font-weight='bold' fill='#111'>clk_div</text>
-<text x='256' y='124' font-size='9' fill='#666' font-style='italic'>u_div</text>
-<rect x='250' y='170' width='192' height='208' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
-<text x='255' y='183' font-size='12' font-weight='bold' fill='#111'>key_ctrl</text>
-<text x='256' y='374' font-size='9' fill='#666' font-style='italic'>u_key</text>
-<rect x='250' y='420' width='168' height='112' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
-<text x='255' y='433' font-size='12' font-weight='bold' fill='#111'>alarm_reg</text>
-<text x='256' y='528' font-size='9' fill='#666' font-style='italic'>u_areg</text>
-<rect x='250' y='570' width='152' height='80' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
-<text x='255' y='583' font-size='12' font-weight='bold' fill='#111'>stopwatch</text>
-<text x='256' y='646' font-size='9' fill='#666' font-style='italic'>u_sw</text>
-<rect x='560' y='48' width='136' height='80' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
-<text x='565' y='61' font-size='12' font-weight='bold' fill='#111'>cnt60</text>
-<text x='566' y='124' font-size='9' fill='#666' font-style='italic'>u_sec</text>
-<rect x='560' y='160' width='136' height='80' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
-<text x='565' y='173' font-size='12' font-weight='bold' fill='#111'>cnt60</text>
-<text x='566' y='236' font-size='9' fill='#666' font-style='italic'>u_min</text>
-<rect x='560' y='272' width='136' height='80' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
-<text x='565' y='285' font-size='12' font-weight='bold' fill='#111'>cnt24</text>
-<text x='566' y='348' font-size='9' fill='#666' font-style='italic'>u_h24</text>
-<rect x='560' y='384' width='136' height='80' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
-<text x='565' y='397' font-size='12' font-weight='bold' fill='#111'>cnt12</text>
-<text x='566' y='460' font-size='9' fill='#666' font-style='italic'>u_h12</text>
-<rect x='560' y='500' width='136' height='80' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
-<text x='565' y='513' font-size='12' font-weight='bold' fill='#111'>mux_12_24</text>
-<text x='566' y='576' font-size='9' fill='#666' font-style='italic'>u_mux</text>
-<rect x='560' y='620' width='144' height='80' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
-<text x='565' y='633' font-size='12' font-weight='bold' fill='#111'>time_cmp</text>
-<text x='566' y='696' font-size='9' fill='#666' font-style='italic'>u_cmp</text>
-<rect x='820' y='200' width='160' height='112' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
-<text x='825' y='213' font-size='12' font-weight='bold' fill='#111'>disp_sel</text>
-<text x='826' y='308' font-size='9' fill='#666' font-style='italic'>u_sel</text>
-<rect x='1080' y='180' width='152' height='48' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
-<text x='1085' y='193' font-size='12' font-weight='bold' fill='#111'>seg7_dec</text>
-<text x='1086' y='224' font-size='9' fill='#666' font-style='italic'>u_dec5</text>
-<rect x='1080' y='260' width='152' height='48' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
-<text x='1085' y='273' font-size='12' font-weight='bold' fill='#111'>seg7_dec</text>
-<text x='1086' y='304' font-size='9' fill='#666' font-style='italic'>u_dec4</text>
-<rect x='1080' y='340' width='152' height='48' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
-<text x='1085' y='353' font-size='12' font-weight='bold' fill='#111'>seg7_dec</text>
-<text x='1086' y='384' font-size='9' fill='#666' font-style='italic'>u_dec3</text>
-<rect x='1080' y='420' width='152' height='48' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
-<text x='1085' y='433' font-size='12' font-weight='bold' fill='#111'>seg7_dec</text>
-<text x='1086' y='464' font-size='9' fill='#666' font-style='italic'>u_dec2</text>
-<rect x='1080' y='500' width='152' height='48' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
-<text x='1085' y='513' font-size='12' font-weight='bold' fill='#111'>seg7_dec</text>
-<text x='1086' y='544' font-size='9' fill='#666' font-style='italic'>u_dec1</text>
-<rect x='1080' y='580' width='152' height='48' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
-<text x='1085' y='593' font-size='12' font-weight='bold' fill='#111'>seg7_dec</text>
-<text x='1086' y='624' font-size='9' fill='#666' font-style='italic'>u_dec0</text>
-<rect x='1080' y='670' width='120' height='48' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
-<text x='1085' y='683' font-size='12' font-weight='bold' fill='#111'>led_ctrl</text>
-<text x='1086' y='714' font-size='9' fill='#666' font-style='italic'>u_led</text>
+<svg xmlns='http://www.w3.org/2000/svg' width='2576' height='900' viewBox='0 0 2576 900' font-family='Consolas, &#39;Microsoft YaHei&#39;, Arial, sans-serif'>
+<rect x='0' y='0' width='2576' height='900' fill='#ffffff'/>
+<text x='20' y='26' font-size='16' font-weight='bold' fill='#123'>多功能电子时钟 beta2.0 —— 顶层原理图（digital_clock.bdf）</text>
+<line x1='192' y1='76' x2='222' y2='76' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='225' y='80' font-size='11' fill='#0b3d6e'>CLK</text>
+<line x1='192' y1='140' x2='222' y2='140' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='225' y='144' font-size='11' fill='#0b3d6e'>KEY0</text>
+<line x1='192' y1='164' x2='222' y2='164' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='225' y='168' font-size='11' fill='#0b3d6e'>KEY1</text>
+<line x1='192' y1='188' x2='222' y2='188' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='225' y='192' font-size='11' fill='#0b3d6e'>KEY2</text>
+<line x1='192' y1='212' x2='222' y2='212' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='225' y='216' font-size='11' fill='#0b3d6e'>KEY3</text>
+<line x1='192' y1='256' x2='222' y2='256' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='225' y='260' font-size='11' fill='#0b3d6e'>SW0</text>
+<line x1='192' y1='280' x2='222' y2='280' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='225' y='284' font-size='11' fill='#0b3d6e'>SW1</text>
+<line x1='2320' y1='166' x2='2350' y2='166' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='2231' y='170' font-size='11' fill='#0b3d6e'>HEX5[6..0]</text>
+<line x1='2320' y1='256' x2='2350' y2='256' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='2231' y='260' font-size='11' fill='#0b3d6e'>HEX4[6..0]</text>
+<line x1='2320' y1='346' x2='2350' y2='346' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='2231' y='350' font-size='11' fill='#0b3d6e'>HEX3[6..0]</text>
+<line x1='2320' y1='436' x2='2350' y2='436' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='2231' y='440' font-size='11' fill='#0b3d6e'>HEX2[6..0]</text>
+<line x1='2320' y1='526' x2='2350' y2='526' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='2231' y='530' font-size='11' fill='#0b3d6e'>HEX1[6..0]</text>
+<line x1='2320' y1='616' x2='2350' y2='616' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='2231' y='620' font-size='11' fill='#0b3d6e'>HEX0[6..0]</text>
+<line x1='2320' y1='706' x2='2350' y2='706' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='2239' y='710' font-size='11' fill='#0b3d6e'>ALARM_LED</text>
+<line x1='2320' y1='722' x2='2350' y2='722' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='2279' y='726' font-size='11' fill='#0b3d6e'>BEEP</text>
+<line x1='414' y1='76' x2='444' y2='76' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='381' y='80' font-size='11' fill='#0b3d6e'>CLK</text>
+<line x1='414' y1='92' x2='444' y2='92' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='365' y='96' font-size='11' fill='#0b3d6e'>PAUSE</text>
+<line x1='628' y1='92' x2='658' y2='92' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='661' y='96' font-size='11' fill='#0b3d6e'>EN_100HZ</text>
+<line x1='628' y1='76' x2='658' y2='76' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='661' y='80' font-size='11' fill='#0b3d6e'>EN_1HZ</text>
+<line x1='628' y1='108' x2='658' y2='108' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='661' y='112' font-size='11' fill='#0b3d6e'>TONE</text>
+<line x1='668' y1='328' x2='698' y2='328' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='701' y='332' font-size='11' fill='#0b3d6e'>DIN_H[7..0]</text>
+<line x1='668' y1='376' x2='698' y2='376' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='701' y='380' font-size='11' fill='#0b3d6e'>DIN_AH[7..0]</text>
+<line x1='414' y1='264' x2='444' y2='264' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='373' y='268' font-size='11' fill='#0b3d6e'>KEY2</text>
+<line x1='414' y1='328' x2='444' y2='328' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='341' y='332' font-size='11' fill='#0b3d6e'>AH[7..0]</text>
+<line x1='668' y1='232' x2='698' y2='232' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='701' y='236' font-size='11' fill='#0b3d6e'>SW_RUN</text>
+<line x1='414' y1='216' x2='444' y2='216' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='381' y='220' font-size='11' fill='#0b3d6e'>CLK</text>
+<line x1='414' y1='280' x2='444' y2='280' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='373' y='284' font-size='11' fill='#0b3d6e'>KEY3</text>
+<line x1='414' y1='248' x2='444' y2='248' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='373' y='252' font-size='11' fill='#0b3d6e'>KEY1</text>
+<line x1='414' y1='344' x2='444' y2='344' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='341' y='348' font-size='11' fill='#0b3d6e'>AM[7..0]</text>
+<line x1='668' y1='296' x2='698' y2='296' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='701' y='300' font-size='11' fill='#0b3d6e'>LOAD_AH</text>
+<line x1='414' y1='296' x2='444' y2='296' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='333' y='300' font-size='11' fill='#0b3d6e'>H24[7..0]</text>
+<line x1='668' y1='360' x2='698' y2='360' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='701' y='364' font-size='11' fill='#0b3d6e'>DIN_M[7..0]</text>
+<line x1='414' y1='312' x2='444' y2='312' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='333' y='316' font-size='11' fill='#0b3d6e'>MIN[7..0]</text>
+<line x1='668' y1='344' x2='698' y2='344' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='701' y='348' font-size='11' fill='#0b3d6e'>DIN_H12[7..0]</text>
+<line x1='414' y1='232' x2='444' y2='232' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='373' y='236' font-size='11' fill='#0b3d6e'>KEY0</text>
+<line x1='668' y1='392' x2='698' y2='392' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='701' y='396' font-size='11' fill='#0b3d6e'>DIN_AM[7..0]</text>
+<line x1='668' y1='264' x2='698' y2='264' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='701' y='268' font-size='11' fill='#0b3d6e'>LOAD_H</text>
+<line x1='668' y1='312' x2='698' y2='312' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='701' y='316' font-size='11' fill='#0b3d6e'>LOAD_AM</text>
+<line x1='668' y1='216' x2='698' y2='216' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='701' y='220' font-size='11' fill='#0b3d6e'>PAUSE</text>
+<line x1='668' y1='248' x2='698' y2='248' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='701' y='252' font-size='11' fill='#0b3d6e'>SW_RESET</text>
+<line x1='668' y1='280' x2='698' y2='280' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='701' y='284' font-size='11' fill='#0b3d6e'>LOAD_M</text>
+<line x1='644' y1='492' x2='674' y2='492' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='677' y='496' font-size='11' fill='#0b3d6e'>AM[7..0]</text>
+<line x1='644' y1='476' x2='674' y2='476' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='677' y='480' font-size='11' fill='#0b3d6e'>AH[7..0]</text>
+<line x1='414' y1='492' x2='444' y2='492' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='349' y='496' font-size='11' fill='#0b3d6e'>LOAD_AH</text>
+<line x1='414' y1='476' x2='444' y2='476' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='381' y='480' font-size='11' fill='#0b3d6e'>CLK</text>
+<line x1='414' y1='540' x2='444' y2='540' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='309' y='544' font-size='11' fill='#0b3d6e'>DIN_AM[7..0]</text>
+<line x1='414' y1='524' x2='444' y2='524' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='349' y='528' font-size='11' fill='#0b3d6e'>LOAD_AM</text>
+<line x1='414' y1='508' x2='444' y2='508' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='309' y='512' font-size='11' fill='#0b3d6e'>DIN_AH[7..0]</text>
+<line x1='628' y1='646' x2='658' y2='646' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='661' y='650' font-size='11' fill='#0b3d6e'>SW_Q[23..0]</text>
+<line x1='414' y1='646' x2='444' y2='646' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='381' y='650' font-size='11' fill='#0b3d6e'>CLK</text>
+<line x1='414' y1='662' x2='444' y2='662' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='341' y='666' font-size='11' fill='#0b3d6e'>EN_100HZ</text>
+<line x1='414' y1='678' x2='444' y2='678' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='357' y='682' font-size='11' fill='#0b3d6e'>SW_RUN</text>
+<line x1='414' y1='694' x2='444' y2='694' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='341' y='698' font-size='11' fill='#0b3d6e'>SW_RESET</text>
+<line x1='1142' y1='92' x2='1172' y2='92' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='1175' y='96' font-size='11' fill='#0b3d6e'>CO_SEC</text>
+<line x1='944' y1='76' x2='974' y2='76' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='911' y='80' font-size='11' fill='#0b3d6e'>CLK</text>
+<line x1='1142' y1='76' x2='1172' y2='76' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1175' y='80' font-size='11' fill='#0b3d6e'>SEC[7..0]</text>
+<line x1='944' y1='92' x2='974' y2='92' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='887' y='96' font-size='11' fill='#0b3d6e'>EN_1HZ</text>
+<line x1='1142' y1='232' x2='1172' y2='232' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='1175' y='236' font-size='11' fill='#0b3d6e'>CO_MIN</text>
+<line x1='944' y1='216' x2='974' y2='216' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='911' y='220' font-size='11' fill='#0b3d6e'>CLK</text>
+<line x1='1142' y1='216' x2='1172' y2='216' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1175' y='220' font-size='11' fill='#0b3d6e'>MIN[7..0]</text>
+<line x1='944' y1='264' x2='974' y2='264' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='847' y='268' font-size='11' fill='#0b3d6e'>DIN_M[7..0]</text>
+<line x1='944' y1='232' x2='974' y2='232' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='887' y='236' font-size='11' fill='#0b3d6e'>CO_SEC</text>
+<line x1='944' y1='248' x2='974' y2='248' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='887' y='252' font-size='11' fill='#0b3d6e'>LOAD_M</text>
+<line x1='944' y1='356' x2='974' y2='356' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='911' y='360' font-size='11' fill='#0b3d6e'>CLK</text>
+<line x1='1142' y1='356' x2='1172' y2='356' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1175' y='360' font-size='11' fill='#0b3d6e'>H24[7..0]</text>
+<line x1='944' y1='404' x2='974' y2='404' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='847' y='408' font-size='11' fill='#0b3d6e'>DIN_H[7..0]</text>
+<line x1='944' y1='372' x2='974' y2='372' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='887' y='376' font-size='11' fill='#0b3d6e'>CO_MIN</text>
+<line x1='944' y1='388' x2='974' y2='388' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='887' y='392' font-size='11' fill='#0b3d6e'>LOAD_H</text>
+<line x1='944' y1='496' x2='974' y2='496' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='911' y='500' font-size='11' fill='#0b3d6e'>CLK</text>
+<line x1='1142' y1='496' x2='1172' y2='496' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1175' y='500' font-size='11' fill='#0b3d6e'>H12[7..0]</text>
+<line x1='944' y1='544' x2='974' y2='544' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='831' y='548' font-size='11' fill='#0b3d6e'>DIN_H12[7..0]</text>
+<line x1='944' y1='512' x2='974' y2='512' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='887' y='516' font-size='11' fill='#0b3d6e'>CO_MIN</text>
+<line x1='944' y1='528' x2='974' y2='528' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='887' y='532' font-size='11' fill='#0b3d6e'>LOAD_H</text>
+<line x1='1142' y1='636' x2='1172' y2='636' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1175' y='640' font-size='11' fill='#0b3d6e'>HOUR[7..0]</text>
+<line x1='944' y1='636' x2='974' y2='636' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='863' y='640' font-size='11' fill='#0b3d6e'>H24[7..0]</text>
+<line x1='944' y1='652' x2='974' y2='652' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='863' y='656' font-size='11' fill='#0b3d6e'>H12[7..0]</text>
+<line x1='944' y1='668' x2='974' y2='668' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='911' y='672' font-size='11' fill='#0b3d6e'>SW0</text>
+<line x1='1150' y1='776' x2='1180' y2='776' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='1183' y='780' font-size='11' fill='#0b3d6e'>EQ_SIG</text>
+<line x1='944' y1='824' x2='974' y2='824' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='871' y='828' font-size='11' fill='#0b3d6e'>AM[7..0]</text>
+<line x1='944' y1='808' x2='974' y2='808' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='871' y='812' font-size='11' fill='#0b3d6e'>AH[7..0]</text>
+<line x1='944' y1='776' x2='974' y2='776' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='855' y='780' font-size='11' fill='#0b3d6e'>HOUR[7..0]</text>
+<line x1='944' y1='792' x2='974' y2='792' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='863' y='796' font-size='11' fill='#0b3d6e'>MIN[7..0]</text>
+<line x1='1636' y1='296' x2='1666' y2='296' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1669' y='300' font-size='11' fill='#0b3d6e'>D5[3..0]</text>
+<line x1='1414' y1='360' x2='1444' y2='360' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='1381' y='364' font-size='11' fill='#0b3d6e'>SW1</text>
+<line x1='1636' y1='312' x2='1666' y2='312' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1669' y='316' font-size='11' fill='#0b3d6e'>D4[3..0]</text>
+<line x1='1636' y1='360' x2='1666' y2='360' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1669' y='364' font-size='11' fill='#0b3d6e'>D1[3..0]</text>
+<line x1='1636' y1='328' x2='1666' y2='328' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1669' y='332' font-size='11' fill='#0b3d6e'>D3[3..0]</text>
+<line x1='1636' y1='344' x2='1666' y2='344' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1669' y='348' font-size='11' fill='#0b3d6e'>D2[3..0]</text>
+<line x1='1414' y1='296' x2='1444' y2='296' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1325' y='300' font-size='11' fill='#0b3d6e'>HOUR[7..0]</text>
+<line x1='1636' y1='376' x2='1666' y2='376' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1669' y='380' font-size='11' fill='#0b3d6e'>D0[3..0]</text>
+<line x1='1414' y1='328' x2='1444' y2='328' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1333' y='332' font-size='11' fill='#0b3d6e'>SEC[7..0]</text>
+<line x1='1414' y1='312' x2='1444' y2='312' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1333' y='316' font-size='11' fill='#0b3d6e'>MIN[7..0]</text>
+<line x1='1414' y1='344' x2='1444' y2='344' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1317' y='348' font-size='11' fill='#0b3d6e'>SW_Q[23..0]</text>
+<line x1='1854' y1='166' x2='1884' y2='166' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1781' y='170' font-size='11' fill='#0b3d6e'>D5[3..0]</text>
+<line x1='2068' y1='166' x2='2098' y2='166' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='2101' y='170' font-size='11' fill='#0b3d6e'>HEX5[6..0]</text>
+<line x1='1854' y1='256' x2='1884' y2='256' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1781' y='260' font-size='11' fill='#0b3d6e'>D4[3..0]</text>
+<line x1='2068' y1='256' x2='2098' y2='256' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='2101' y='260' font-size='11' fill='#0b3d6e'>HEX4[6..0]</text>
+<line x1='1854' y1='346' x2='1884' y2='346' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1781' y='350' font-size='11' fill='#0b3d6e'>D3[3..0]</text>
+<line x1='2068' y1='346' x2='2098' y2='346' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='2101' y='350' font-size='11' fill='#0b3d6e'>HEX3[6..0]</text>
+<line x1='1854' y1='436' x2='1884' y2='436' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1781' y='440' font-size='11' fill='#0b3d6e'>D2[3..0]</text>
+<line x1='2068' y1='436' x2='2098' y2='436' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='2101' y='440' font-size='11' fill='#0b3d6e'>HEX2[6..0]</text>
+<line x1='1854' y1='526' x2='1884' y2='526' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1781' y='530' font-size='11' fill='#0b3d6e'>D1[3..0]</text>
+<line x1='2068' y1='526' x2='2098' y2='526' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='2101' y='530' font-size='11' fill='#0b3d6e'>HEX1[6..0]</text>
+<line x1='1854' y1='616' x2='1884' y2='616' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='1781' y='620' font-size='11' fill='#0b3d6e'>D0[3..0]</text>
+<line x1='2068' y1='616' x2='2098' y2='616' stroke='#0b4fa8' stroke-width='2.2'/>
+<text x='2101' y='620' font-size='11' fill='#0b3d6e'>HEX0[6..0]</text>
+<line x1='2036' y1='706' x2='2066' y2='706' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='2069' y='710' font-size='11' fill='#0b3d6e'>ALARM_LED</text>
+<line x1='1854' y1='722' x2='1884' y2='722' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='1813' y='726' font-size='11' fill='#0b3d6e'>TONE</text>
+<line x1='2036' y1='722' x2='2066' y2='722' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='2069' y='726' font-size='11' fill='#0b3d6e'>BEEP</text>
+<line x1='1854' y1='706' x2='1884' y2='706' stroke='#1b7a2f' stroke-width='1.2'/>
+<text x='1797' y='710' font-size='11' fill='#0b3d6e'>EQ_SIG</text>
+<rect x='16' y='68' width='176' height='16' fill='#fff3c4' stroke='#555' stroke-width='1'/>
+<text x='186' y='80' font-size='11' text-anchor='end' fill='#333'>INPUT</text><text x='21' y='79' font-size='8' fill='#777'>IN</text>
+<rect x='16' y='132' width='176' height='16' fill='#fff3c4' stroke='#555' stroke-width='1'/>
+<text x='186' y='144' font-size='11' text-anchor='end' fill='#333'>INPUT</text><text x='21' y='143' font-size='8' fill='#777'>IN</text>
+<rect x='16' y='156' width='176' height='16' fill='#fff3c4' stroke='#555' stroke-width='1'/>
+<text x='186' y='168' font-size='11' text-anchor='end' fill='#333'>INPUT</text><text x='21' y='167' font-size='8' fill='#777'>IN</text>
+<rect x='16' y='180' width='176' height='16' fill='#fff3c4' stroke='#555' stroke-width='1'/>
+<text x='186' y='192' font-size='11' text-anchor='end' fill='#333'>INPUT</text><text x='21' y='191' font-size='8' fill='#777'>IN</text>
+<rect x='16' y='204' width='176' height='16' fill='#fff3c4' stroke='#555' stroke-width='1'/>
+<text x='186' y='216' font-size='11' text-anchor='end' fill='#333'>INPUT</text><text x='21' y='215' font-size='8' fill='#777'>IN</text>
+<rect x='16' y='248' width='176' height='16' fill='#fff3c4' stroke='#555' stroke-width='1'/>
+<text x='186' y='260' font-size='11' text-anchor='end' fill='#333'>INPUT</text><text x='21' y='259' font-size='8' fill='#777'>IN</text>
+<rect x='16' y='272' width='176' height='16' fill='#fff3c4' stroke='#555' stroke-width='1'/>
+<text x='186' y='284' font-size='11' text-anchor='end' fill='#333'>INPUT</text><text x='21' y='283' font-size='8' fill='#777'>IN</text>
+<rect x='2350' y='158' width='176' height='16' fill='#d9f2d0' stroke='#555' stroke-width='1'/>
+<text x='2356' y='170' font-size='11' fill='#333'>OUTPUT</text><text x='2521' y='169' font-size='8' text-anchor='end' fill='#777'>OUT</text>
+<rect x='2350' y='248' width='176' height='16' fill='#d9f2d0' stroke='#555' stroke-width='1'/>
+<text x='2356' y='260' font-size='11' fill='#333'>OUTPUT</text><text x='2521' y='259' font-size='8' text-anchor='end' fill='#777'>OUT</text>
+<rect x='2350' y='338' width='176' height='16' fill='#d9f2d0' stroke='#555' stroke-width='1'/>
+<text x='2356' y='350' font-size='11' fill='#333'>OUTPUT</text><text x='2521' y='349' font-size='8' text-anchor='end' fill='#777'>OUT</text>
+<rect x='2350' y='428' width='176' height='16' fill='#d9f2d0' stroke='#555' stroke-width='1'/>
+<text x='2356' y='440' font-size='11' fill='#333'>OUTPUT</text><text x='2521' y='439' font-size='8' text-anchor='end' fill='#777'>OUT</text>
+<rect x='2350' y='518' width='176' height='16' fill='#d9f2d0' stroke='#555' stroke-width='1'/>
+<text x='2356' y='530' font-size='11' fill='#333'>OUTPUT</text><text x='2521' y='529' font-size='8' text-anchor='end' fill='#777'>OUT</text>
+<rect x='2350' y='608' width='176' height='16' fill='#d9f2d0' stroke='#555' stroke-width='1'/>
+<text x='2356' y='620' font-size='11' fill='#333'>OUTPUT</text><text x='2521' y='619' font-size='8' text-anchor='end' fill='#777'>OUT</text>
+<rect x='2350' y='698' width='176' height='16' fill='#d9f2d0' stroke='#555' stroke-width='1'/>
+<text x='2356' y='710' font-size='11' fill='#333'>OUTPUT</text><text x='2521' y='709' font-size='8' text-anchor='end' fill='#777'>OUT</text>
+<rect x='2350' y='714' width='176' height='16' fill='#d9f2d0' stroke='#555' stroke-width='1'/>
+<text x='2356' y='726' font-size='11' fill='#333'>OUTPUT</text><text x='2521' y='725' font-size='8' text-anchor='end' fill='#777'>OUT</text>
+<rect x='460' y='60' width='152' height='80' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='449' y='55' font-size='12' font-weight='bold' fill='#111'>clk_div</text>
+<text x='452' y='151' font-size='10' font-style='italic' fill='#666'>u_div</text>
+<line x1='444' y1='76' x2='460' y2='76' stroke='#2b3a55' stroke-width='1'/>
+<text x='465' y='80' font-size='10' fill='#204'>CLK</text>
+<line x1='444' y1='92' x2='460' y2='92' stroke='#2b3a55' stroke-width='1'/>
+<text x='465' y='96' font-size='10' fill='#204'>PAUSE</text>
+<line x1='612' y1='76' x2='628' y2='76' stroke='#2b3a55' stroke-width='1'/>
+<text x='607' y='80' font-size='10' text-anchor='end' fill='#204'>EN_1HZ</text>
+<line x1='612' y1='92' x2='628' y2='92' stroke='#2b3a55' stroke-width='1'/>
+<text x='607' y='96' font-size='10' text-anchor='end' fill='#204'>EN_100HZ</text>
+<line x1='612' y1='108' x2='628' y2='108' stroke='#2b3a55' stroke-width='1'/>
+<text x='607' y='112' font-size='10' text-anchor='end' fill='#204'>TONE</text>
+<rect x='460' y='200' width='192' height='208' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='449' y='195' font-size='12' font-weight='bold' fill='#111'>key_ctrl</text>
+<text x='452' y='419' font-size='10' font-style='italic' fill='#666'>u_key</text>
+<line x1='444' y1='216' x2='460' y2='216' stroke='#2b3a55' stroke-width='1'/>
+<text x='465' y='220' font-size='10' fill='#204'>CLK</text>
+<line x1='444' y1='232' x2='460' y2='232' stroke='#2b3a55' stroke-width='1'/>
+<text x='465' y='236' font-size='10' fill='#204'>KEY0</text>
+<line x1='444' y1='248' x2='460' y2='248' stroke='#2b3a55' stroke-width='1'/>
+<text x='465' y='252' font-size='10' fill='#204'>KEY1</text>
+<line x1='444' y1='264' x2='460' y2='264' stroke='#2b3a55' stroke-width='1'/>
+<text x='465' y='268' font-size='10' fill='#204'>KEY2</text>
+<line x1='444' y1='280' x2='460' y2='280' stroke='#2b3a55' stroke-width='1'/>
+<text x='465' y='284' font-size='10' fill='#204'>KEY3</text>
+<line x1='444' y1='296' x2='460' y2='296' stroke='#2b3a55' stroke-width='2'/>
+<text x='465' y='300' font-size='10' fill='#204'>CUR_H[7..0]</text>
+<line x1='444' y1='312' x2='460' y2='312' stroke='#2b3a55' stroke-width='2'/>
+<text x='465' y='316' font-size='10' fill='#204'>CUR_M[7..0]</text>
+<line x1='444' y1='328' x2='460' y2='328' stroke='#2b3a55' stroke-width='2'/>
+<text x='465' y='332' font-size='10' fill='#204'>CUR_AH[7..0]</text>
+<line x1='444' y1='344' x2='460' y2='344' stroke='#2b3a55' stroke-width='2'/>
+<text x='465' y='348' font-size='10' fill='#204'>CUR_AM[7..0]</text>
+<line x1='652' y1='216' x2='668' y2='216' stroke='#2b3a55' stroke-width='1'/>
+<text x='647' y='220' font-size='10' text-anchor='end' fill='#204'>PAUSE</text>
+<line x1='652' y1='232' x2='668' y2='232' stroke='#2b3a55' stroke-width='1'/>
+<text x='647' y='236' font-size='10' text-anchor='end' fill='#204'>SW_RUN</text>
+<line x1='652' y1='248' x2='668' y2='248' stroke='#2b3a55' stroke-width='1'/>
+<text x='647' y='252' font-size='10' text-anchor='end' fill='#204'>SW_RESET</text>
+<line x1='652' y1='264' x2='668' y2='264' stroke='#2b3a55' stroke-width='1'/>
+<text x='647' y='268' font-size='10' text-anchor='end' fill='#204'>LOAD_H</text>
+<line x1='652' y1='280' x2='668' y2='280' stroke='#2b3a55' stroke-width='1'/>
+<text x='647' y='284' font-size='10' text-anchor='end' fill='#204'>LOAD_M</text>
+<line x1='652' y1='296' x2='668' y2='296' stroke='#2b3a55' stroke-width='1'/>
+<text x='647' y='300' font-size='10' text-anchor='end' fill='#204'>LOAD_AH</text>
+<line x1='652' y1='312' x2='668' y2='312' stroke='#2b3a55' stroke-width='1'/>
+<text x='647' y='316' font-size='10' text-anchor='end' fill='#204'>LOAD_AM</text>
+<line x1='652' y1='328' x2='668' y2='328' stroke='#2b3a55' stroke-width='2'/>
+<text x='647' y='332' font-size='10' text-anchor='end' fill='#204'>DIN_H[7..0]</text>
+<line x1='652' y1='344' x2='668' y2='344' stroke='#2b3a55' stroke-width='2'/>
+<text x='647' y='348' font-size='10' text-anchor='end' fill='#204'>DIN_H12[7..0]</text>
+<line x1='652' y1='360' x2='668' y2='360' stroke='#2b3a55' stroke-width='2'/>
+<text x='647' y='364' font-size='10' text-anchor='end' fill='#204'>DIN_M[7..0]</text>
+<line x1='652' y1='376' x2='668' y2='376' stroke='#2b3a55' stroke-width='2'/>
+<text x='647' y='380' font-size='10' text-anchor='end' fill='#204'>DIN_AH[7..0]</text>
+<line x1='652' y1='392' x2='668' y2='392' stroke='#2b3a55' stroke-width='2'/>
+<text x='647' y='396' font-size='10' text-anchor='end' fill='#204'>DIN_AM[7..0]</text>
+<rect x='460' y='460' width='168' height='112' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='449' y='455' font-size='12' font-weight='bold' fill='#111'>alarm_reg</text>
+<text x='452' y='583' font-size='10' font-style='italic' fill='#666'>u_areg</text>
+<line x1='444' y1='476' x2='460' y2='476' stroke='#2b3a55' stroke-width='1'/>
+<text x='465' y='480' font-size='10' fill='#204'>CLK</text>
+<line x1='444' y1='492' x2='460' y2='492' stroke='#2b3a55' stroke-width='1'/>
+<text x='465' y='496' font-size='10' fill='#204'>LOAD_AH</text>
+<line x1='444' y1='508' x2='460' y2='508' stroke='#2b3a55' stroke-width='2'/>
+<text x='465' y='512' font-size='10' fill='#204'>DIN_AH[7..0]</text>
+<line x1='444' y1='524' x2='460' y2='524' stroke='#2b3a55' stroke-width='1'/>
+<text x='465' y='528' font-size='10' fill='#204'>LOAD_AM</text>
+<line x1='444' y1='540' x2='460' y2='540' stroke='#2b3a55' stroke-width='2'/>
+<text x='465' y='544' font-size='10' fill='#204'>DIN_AM[7..0]</text>
+<line x1='628' y1='476' x2='644' y2='476' stroke='#2b3a55' stroke-width='2'/>
+<text x='623' y='480' font-size='10' text-anchor='end' fill='#204'>AH[7..0]</text>
+<line x1='628' y1='492' x2='644' y2='492' stroke='#2b3a55' stroke-width='2'/>
+<text x='623' y='496' font-size='10' text-anchor='end' fill='#204'>AM[7..0]</text>
+<rect x='460' y='630' width='152' height='80' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='449' y='625' font-size='12' font-weight='bold' fill='#111'>stopwatch</text>
+<text x='452' y='721' font-size='10' font-style='italic' fill='#666'>u_sw</text>
+<line x1='444' y1='646' x2='460' y2='646' stroke='#2b3a55' stroke-width='1'/>
+<text x='465' y='650' font-size='10' fill='#204'>CLK</text>
+<line x1='444' y1='662' x2='460' y2='662' stroke='#2b3a55' stroke-width='1'/>
+<text x='465' y='666' font-size='10' fill='#204'>EN_100HZ</text>
+<line x1='444' y1='678' x2='460' y2='678' stroke='#2b3a55' stroke-width='1'/>
+<text x='465' y='682' font-size='10' fill='#204'>RUN</text>
+<line x1='444' y1='694' x2='460' y2='694' stroke='#2b3a55' stroke-width='1'/>
+<text x='465' y='698' font-size='10' fill='#204'>RESET</text>
+<line x1='612' y1='646' x2='628' y2='646' stroke='#2b3a55' stroke-width='2'/>
+<text x='607' y='650' font-size='10' text-anchor='end' fill='#204'>Q[23..0]</text>
+<rect x='990' y='60' width='136' height='80' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='979' y='55' font-size='12' font-weight='bold' fill='#111'>cnt60</text>
+<text x='982' y='151' font-size='10' font-style='italic' fill='#666'>u_sec</text>
+<line x1='974' y1='76' x2='990' y2='76' stroke='#2b3a55' stroke-width='1'/>
+<text x='995' y='80' font-size='10' fill='#204'>CLK</text>
+<line x1='974' y1='92' x2='990' y2='92' stroke='#2b3a55' stroke-width='1'/>
+<text x='995' y='96' font-size='10' fill='#204'>EN</text>
+<line x1='974' y1='108' x2='990' y2='108' stroke='#2b3a55' stroke-width='1'/>
+<text x='995' y='112' font-size='10' fill='#204'>LOAD</text>
+<line x1='974' y1='124' x2='990' y2='124' stroke='#2b3a55' stroke-width='2'/>
+<text x='995' y='128' font-size='10' fill='#204'>DIN[7..0]</text>
+<line x1='1126' y1='76' x2='1142' y2='76' stroke='#2b3a55' stroke-width='2'/>
+<text x='1121' y='80' font-size='10' text-anchor='end' fill='#204'>Q[7..0]</text>
+<line x1='1126' y1='92' x2='1142' y2='92' stroke='#2b3a55' stroke-width='1'/>
+<text x='1121' y='96' font-size='10' text-anchor='end' fill='#204'>COUT</text>
+<rect x='990' y='200' width='136' height='80' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='979' y='195' font-size='12' font-weight='bold' fill='#111'>cnt60</text>
+<text x='982' y='291' font-size='10' font-style='italic' fill='#666'>u_min</text>
+<line x1='974' y1='216' x2='990' y2='216' stroke='#2b3a55' stroke-width='1'/>
+<text x='995' y='220' font-size='10' fill='#204'>CLK</text>
+<line x1='974' y1='232' x2='990' y2='232' stroke='#2b3a55' stroke-width='1'/>
+<text x='995' y='236' font-size='10' fill='#204'>EN</text>
+<line x1='974' y1='248' x2='990' y2='248' stroke='#2b3a55' stroke-width='1'/>
+<text x='995' y='252' font-size='10' fill='#204'>LOAD</text>
+<line x1='974' y1='264' x2='990' y2='264' stroke='#2b3a55' stroke-width='2'/>
+<text x='995' y='268' font-size='10' fill='#204'>DIN[7..0]</text>
+<line x1='1126' y1='216' x2='1142' y2='216' stroke='#2b3a55' stroke-width='2'/>
+<text x='1121' y='220' font-size='10' text-anchor='end' fill='#204'>Q[7..0]</text>
+<line x1='1126' y1='232' x2='1142' y2='232' stroke='#2b3a55' stroke-width='1'/>
+<text x='1121' y='236' font-size='10' text-anchor='end' fill='#204'>COUT</text>
+<rect x='990' y='340' width='136' height='80' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='979' y='335' font-size='12' font-weight='bold' fill='#111'>cnt24</text>
+<text x='982' y='431' font-size='10' font-style='italic' fill='#666'>u_h24</text>
+<line x1='974' y1='356' x2='990' y2='356' stroke='#2b3a55' stroke-width='1'/>
+<text x='995' y='360' font-size='10' fill='#204'>CLK</text>
+<line x1='974' y1='372' x2='990' y2='372' stroke='#2b3a55' stroke-width='1'/>
+<text x='995' y='376' font-size='10' fill='#204'>EN</text>
+<line x1='974' y1='388' x2='990' y2='388' stroke='#2b3a55' stroke-width='1'/>
+<text x='995' y='392' font-size='10' fill='#204'>LOAD</text>
+<line x1='974' y1='404' x2='990' y2='404' stroke='#2b3a55' stroke-width='2'/>
+<text x='995' y='408' font-size='10' fill='#204'>DIN[7..0]</text>
+<line x1='1126' y1='356' x2='1142' y2='356' stroke='#2b3a55' stroke-width='2'/>
+<text x='1121' y='360' font-size='10' text-anchor='end' fill='#204'>Q[7..0]</text>
+<line x1='1126' y1='372' x2='1142' y2='372' stroke='#2b3a55' stroke-width='1'/>
+<text x='1121' y='376' font-size='10' text-anchor='end' fill='#204'>COUT</text>
+<rect x='990' y='480' width='136' height='80' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='979' y='475' font-size='12' font-weight='bold' fill='#111'>cnt12</text>
+<text x='982' y='571' font-size='10' font-style='italic' fill='#666'>u_h12</text>
+<line x1='974' y1='496' x2='990' y2='496' stroke='#2b3a55' stroke-width='1'/>
+<text x='995' y='500' font-size='10' fill='#204'>CLK</text>
+<line x1='974' y1='512' x2='990' y2='512' stroke='#2b3a55' stroke-width='1'/>
+<text x='995' y='516' font-size='10' fill='#204'>EN</text>
+<line x1='974' y1='528' x2='990' y2='528' stroke='#2b3a55' stroke-width='1'/>
+<text x='995' y='532' font-size='10' fill='#204'>LOAD</text>
+<line x1='974' y1='544' x2='990' y2='544' stroke='#2b3a55' stroke-width='2'/>
+<text x='995' y='548' font-size='10' fill='#204'>DIN[7..0]</text>
+<line x1='1126' y1='496' x2='1142' y2='496' stroke='#2b3a55' stroke-width='2'/>
+<text x='1121' y='500' font-size='10' text-anchor='end' fill='#204'>Q[7..0]</text>
+<line x1='1126' y1='512' x2='1142' y2='512' stroke='#2b3a55' stroke-width='1'/>
+<text x='1121' y='516' font-size='10' text-anchor='end' fill='#204'>COUT</text>
+<rect x='990' y='620' width='136' height='80' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='979' y='615' font-size='12' font-weight='bold' fill='#111'>mux_12_24</text>
+<text x='982' y='711' font-size='10' font-style='italic' fill='#666'>u_mux</text>
+<line x1='974' y1='636' x2='990' y2='636' stroke='#2b3a55' stroke-width='2'/>
+<text x='995' y='640' font-size='10' fill='#204'>H24[7..0]</text>
+<line x1='974' y1='652' x2='990' y2='652' stroke='#2b3a55' stroke-width='2'/>
+<text x='995' y='656' font-size='10' fill='#204'>H12[7..0]</text>
+<line x1='974' y1='668' x2='990' y2='668' stroke='#2b3a55' stroke-width='1'/>
+<text x='995' y='672' font-size='10' fill='#204'>SEL</text>
+<line x1='1126' y1='636' x2='1142' y2='636' stroke='#2b3a55' stroke-width='2'/>
+<text x='1121' y='640' font-size='10' text-anchor='end' fill='#204'>Y[7..0]</text>
+<rect x='990' y='760' width='144' height='80' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='979' y='755' font-size='12' font-weight='bold' fill='#111'>time_cmp</text>
+<text x='982' y='851' font-size='10' font-style='italic' fill='#666'>u_cmp</text>
+<line x1='974' y1='776' x2='990' y2='776' stroke='#2b3a55' stroke-width='2'/>
+<text x='995' y='780' font-size='10' fill='#204'>CUR_H[7..0]</text>
+<line x1='974' y1='792' x2='990' y2='792' stroke='#2b3a55' stroke-width='2'/>
+<text x='995' y='796' font-size='10' fill='#204'>CUR_M[7..0]</text>
+<line x1='974' y1='808' x2='990' y2='808' stroke='#2b3a55' stroke-width='2'/>
+<text x='995' y='812' font-size='10' fill='#204'>SET_H[7..0]</text>
+<line x1='974' y1='824' x2='990' y2='824' stroke='#2b3a55' stroke-width='2'/>
+<text x='995' y='828' font-size='10' fill='#204'>SET_M[7..0]</text>
+<line x1='1134' y1='776' x2='1150' y2='776' stroke='#2b3a55' stroke-width='1'/>
+<text x='1129' y='780' font-size='10' text-anchor='end' fill='#204'>EQ</text>
+<rect x='1460' y='280' width='160' height='112' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='1449' y='275' font-size='12' font-weight='bold' fill='#111'>disp_sel</text>
+<text x='1452' y='403' font-size='10' font-style='italic' fill='#666'>u_sel</text>
+<line x1='1444' y1='296' x2='1460' y2='296' stroke='#2b3a55' stroke-width='2'/>
+<text x='1465' y='300' font-size='10' fill='#204'>HOUR[7..0]</text>
+<line x1='1444' y1='312' x2='1460' y2='312' stroke='#2b3a55' stroke-width='2'/>
+<text x='1465' y='316' font-size='10' fill='#204'>MIN[7..0]</text>
+<line x1='1444' y1='328' x2='1460' y2='328' stroke='#2b3a55' stroke-width='2'/>
+<text x='1465' y='332' font-size='10' fill='#204'>SEC[7..0]</text>
+<line x1='1444' y1='344' x2='1460' y2='344' stroke='#2b3a55' stroke-width='2'/>
+<text x='1465' y='348' font-size='10' fill='#204'>SW_Q[23..0]</text>
+<line x1='1444' y1='360' x2='1460' y2='360' stroke='#2b3a55' stroke-width='1'/>
+<text x='1465' y='364' font-size='10' fill='#204'>SEL</text>
+<line x1='1620' y1='296' x2='1636' y2='296' stroke='#2b3a55' stroke-width='2'/>
+<text x='1615' y='300' font-size='10' text-anchor='end' fill='#204'>D5[3..0]</text>
+<line x1='1620' y1='312' x2='1636' y2='312' stroke='#2b3a55' stroke-width='2'/>
+<text x='1615' y='316' font-size='10' text-anchor='end' fill='#204'>D4[3..0]</text>
+<line x1='1620' y1='328' x2='1636' y2='328' stroke='#2b3a55' stroke-width='2'/>
+<text x='1615' y='332' font-size='10' text-anchor='end' fill='#204'>D3[3..0]</text>
+<line x1='1620' y1='344' x2='1636' y2='344' stroke='#2b3a55' stroke-width='2'/>
+<text x='1615' y='348' font-size='10' text-anchor='end' fill='#204'>D2[3..0]</text>
+<line x1='1620' y1='360' x2='1636' y2='360' stroke='#2b3a55' stroke-width='2'/>
+<text x='1615' y='364' font-size='10' text-anchor='end' fill='#204'>D1[3..0]</text>
+<line x1='1620' y1='376' x2='1636' y2='376' stroke='#2b3a55' stroke-width='2'/>
+<text x='1615' y='380' font-size='10' text-anchor='end' fill='#204'>D0[3..0]</text>
+<rect x='1900' y='150' width='152' height='48' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='1889' y='145' font-size='12' font-weight='bold' fill='#111'>seg7_dec</text>
+<text x='1892' y='209' font-size='10' font-style='italic' fill='#666'>u_dec5</text>
+<line x1='1884' y1='166' x2='1900' y2='166' stroke='#2b3a55' stroke-width='2'/>
+<text x='1905' y='170' font-size='10' fill='#204'>BCD[3..0]</text>
+<line x1='2052' y1='166' x2='2068' y2='166' stroke='#2b3a55' stroke-width='2'/>
+<text x='2047' y='170' font-size='10' text-anchor='end' fill='#204'>SEG[6..0]</text>
+<rect x='1900' y='240' width='152' height='48' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='1889' y='235' font-size='12' font-weight='bold' fill='#111'>seg7_dec</text>
+<text x='1892' y='299' font-size='10' font-style='italic' fill='#666'>u_dec4</text>
+<line x1='1884' y1='256' x2='1900' y2='256' stroke='#2b3a55' stroke-width='2'/>
+<text x='1905' y='260' font-size='10' fill='#204'>BCD[3..0]</text>
+<line x1='2052' y1='256' x2='2068' y2='256' stroke='#2b3a55' stroke-width='2'/>
+<text x='2047' y='260' font-size='10' text-anchor='end' fill='#204'>SEG[6..0]</text>
+<rect x='1900' y='330' width='152' height='48' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='1889' y='325' font-size='12' font-weight='bold' fill='#111'>seg7_dec</text>
+<text x='1892' y='389' font-size='10' font-style='italic' fill='#666'>u_dec3</text>
+<line x1='1884' y1='346' x2='1900' y2='346' stroke='#2b3a55' stroke-width='2'/>
+<text x='1905' y='350' font-size='10' fill='#204'>BCD[3..0]</text>
+<line x1='2052' y1='346' x2='2068' y2='346' stroke='#2b3a55' stroke-width='2'/>
+<text x='2047' y='350' font-size='10' text-anchor='end' fill='#204'>SEG[6..0]</text>
+<rect x='1900' y='420' width='152' height='48' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='1889' y='415' font-size='12' font-weight='bold' fill='#111'>seg7_dec</text>
+<text x='1892' y='479' font-size='10' font-style='italic' fill='#666'>u_dec2</text>
+<line x1='1884' y1='436' x2='1900' y2='436' stroke='#2b3a55' stroke-width='2'/>
+<text x='1905' y='440' font-size='10' fill='#204'>BCD[3..0]</text>
+<line x1='2052' y1='436' x2='2068' y2='436' stroke='#2b3a55' stroke-width='2'/>
+<text x='2047' y='440' font-size='10' text-anchor='end' fill='#204'>SEG[6..0]</text>
+<rect x='1900' y='510' width='152' height='48' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='1889' y='505' font-size='12' font-weight='bold' fill='#111'>seg7_dec</text>
+<text x='1892' y='569' font-size='10' font-style='italic' fill='#666'>u_dec1</text>
+<line x1='1884' y1='526' x2='1900' y2='526' stroke='#2b3a55' stroke-width='2'/>
+<text x='1905' y='530' font-size='10' fill='#204'>BCD[3..0]</text>
+<line x1='2052' y1='526' x2='2068' y2='526' stroke='#2b3a55' stroke-width='2'/>
+<text x='2047' y='530' font-size='10' text-anchor='end' fill='#204'>SEG[6..0]</text>
+<rect x='1900' y='600' width='152' height='48' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='1889' y='595' font-size='12' font-weight='bold' fill='#111'>seg7_dec</text>
+<text x='1892' y='659' font-size='10' font-style='italic' fill='#666'>u_dec0</text>
+<line x1='1884' y1='616' x2='1900' y2='616' stroke='#2b3a55' stroke-width='2'/>
+<text x='1905' y='620' font-size='10' fill='#204'>BCD[3..0]</text>
+<line x1='2052' y1='616' x2='2068' y2='616' stroke='#2b3a55' stroke-width='2'/>
+<text x='2047' y='620' font-size='10' text-anchor='end' fill='#204'>SEG[6..0]</text>
+<rect x='1900' y='690' width='120' height='48' rx='3' fill='#fffdf0' stroke='#2b3a55' stroke-width='1.5'/>
+<text x='1889' y='685' font-size='12' font-weight='bold' fill='#111'>led_ctrl</text>
+<text x='1892' y='749' font-size='10' font-style='italic' fill='#666'>u_led</text>
+<line x1='1884' y1='706' x2='1900' y2='706' stroke='#2b3a55' stroke-width='1'/>
+<text x='1905' y='710' font-size='10' fill='#204'>EQ</text>
+<line x1='1884' y1='722' x2='1900' y2='722' stroke='#2b3a55' stroke-width='1'/>
+<text x='1905' y='726' font-size='10' fill='#204'>TONE</text>
+<line x1='2020' y1='706' x2='2036' y2='706' stroke='#2b3a55' stroke-width='1'/>
+<text x='2015' y='710' font-size='10' text-anchor='end' fill='#204'>LED</text>
+<line x1='2020' y1='722' x2='2036' y2='722' stroke='#2b3a55' stroke-width='1'/>
+<text x='2015' y='726' font-size='10' text-anchor='end' fill='#204'>BEEP</text>
 </svg>

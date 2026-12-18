@@ -1,0 +1,6 @@
+QUARTUS_VERSION = "13.1"
+DATE = "21:55:00  December 17, 2026"
+
+# Revisions
+
+PROJECT_REVISION = "digital_clock"

@@ -1,0 +1,17 @@
+# Quartus 生成的中间文件与报告
+db/
+incremental_db/
+output_files/*
+!output_files/digital_clock.sof
+*.qdf
+*.rpt
+*.summary
+*.smsg
+*.jdi
+*.pin
+*.sld
+*.qmsg
+*.done
+*.bak
+c5_pin_model_dump.txt
+graybox_timing_dump.txt

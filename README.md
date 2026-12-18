@@ -10,7 +10,7 @@
 > - **beta2.0**（目录 [`beta2.0/`](beta2.0/README.md)）：按指导书“传统模块化 + 原理图”方法重做——10/6/60/24/12 进制可预置计数器、12/24 选择、七段译码、键盘处理、秒表与时钟切换、比较、LED 控制等独立 VHDL 模块 + 各模块 `.bsf` 符号 + **顶层原理图 `digital_clock.bdf`**；引脚严格按指导书第十二节（6 数码管静态驱动、蜂鸣器 AE18、KEY0~3、SW0/SW1），上电即走时、12 小时制初值正确。**推荐用于课程答辩/报告**。
 > - 根目录（下文）：beta1，行为级紧凑实现 + `de1soc_top` VHDL 顶层适配，适合在 DE1-SoC 上快速验证（使用 SW0~SW2、SW9 复位、LEDR0~4）。
 
-![beta2.0 顶层原理图](beta2.0/docs/top_schematic.svg)
+![beta2.0 顶层原理图（Quartus 界面截图）](beta2.0/docs/modules_quartus/digital_clock_top.png)
 
 ## 功能特性
 
@@ -39,8 +39,8 @@
 │   ├── digital_clock.bdf        顶层原理图（18 个模块符号）
 │   ├── *.vhd / *.bsf            15 个模块源码及对应符号
 │   ├── digital_clock.qpf/.qsf/.sdc、output_files/digital_clock.sof
-│   ├── docs/top_schematic.svg   原理图只读预览
-│   └── tools/                   生成 BDF 与渲染 SVG 的脚本
+│   ├── docs/modules_quartus/    Quartus 界面真实截图 16 张（顶层原理图 + 15 个模块符号）
+│   └── tools/gen_bdf.ps1        由 .bsf 符号生成顶层 BDF 的布局脚本
 └── docs/
     ├── 数字系统课程设计指导书.pdf
     ├── fpga实验指导书.pdf

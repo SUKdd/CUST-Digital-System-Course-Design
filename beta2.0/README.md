@@ -28,34 +28,38 @@
 
 ## 顶层原理图
 
-![顶层原理图](docs/top_schematic.svg)
+![顶层原理图（Quartus Block Editor 界面截图）](docs/modules_quartus/digital_clock_top.png)
 
 - 工程顶层：`digital_clock.bdf`（Quartus 中 `File → Open` 即可按原理图查看/打印/编辑）
+- 上图为 Quartus Prime 23.1 Lite 的 Block Editor 中打开该 BDF 后的整窗截图：`docs/modules_quartus/digital_clock_top.png`（2584×1540）
 - 18 个模块符号实例：`u_div`、`u_key`、`u_sec`、`u_min`、`u_h24`、`u_h12`、`u_mux`、`u_cmp`、`u_areg`、`u_sw`、`u_sel`、`u_dec5`~`u_dec0`、`u_led`
 - 连接采用带网络名的导线（如 `EN_1HZ`、`CO_SEC`、`H24[7..0]`、`D5[3..0]`），与 Quartus 原理图编辑器中的“网络标号”等价
-- `docs/top_schematic.svg` 是该 BDF 的只读渲染预览
 
-## 各模块原理图（可直接放入设计报告）
+## 各模块原理图（Quartus 界面真实截图）
 
-`docs/modules/` 下为每个模块单独生成的模块原理图（按对应 `.bsf` 符号渲染，PNG 1500 px 宽，可直接插入 Word 报告）；打包下载：`docs/module_pngs.zip`。层次化模块另附内部结构图。
+`docs/modules_quartus/` 下为 **16 张 Quartus Prime 23.1 Block Editor 界面真实截图**（PNG，2584×1540，可直接插入 Word 报告）：`digital_clock_top.png` 为顶层原理图；其余 15 张为各模块 `.bsf` 符号在 Block Editor 中放大后的整窗截图（窗口标题栏、文件标签页 `xxx.bsf`、状态栏均保留，未裁剪、未加工）。
 
-| 模块 | 功能 | 模块原理图（符号） | 内部结构图 |
+> 层次化模块（`cnt60` = `cnt10` + `cnt6`，`stopwatch` = 2×`cnt10` + 2×`cnt60`，`key_ctrl` = 4×`debounce` + 5 态状态机）在顶层原理图中只以一个符号实例出现，Quartus 中没有单独的层次原理图页；其内部结构以对应 VHDL 源码为准，见下表“内部组成”列。
+
+| 模块 | 功能 | 模块符号截图（Quartus 实拍） | 内部组成（见 VHDL 源码） |
 |---|---|---|---|
-| `clk_div` | 时钟分频：1Hz / 100Hz 使能、500Hz 音源 | [clk_div.png](docs/modules/clk_div.png) | — |
-| `debounce` | 按键消抖（20 ms） | [debounce.png](docs/modules/debounce.png) | — |
-| `cnt10` | 10 进制可预置计数器 | [cnt10.png](docs/modules/cnt10.png) | — |
-| `cnt6` | 6 进制可预置计数器 | [cnt6.png](docs/modules/cnt6.png) | — |
-| `cnt60` | 60 进制可预置计数器 | [cnt60.png](docs/modules/cnt60.png) | [cnt60_internal.png](docs/modules/cnt60_internal.png) |
-| `cnt24` | 24 进制可预置计数器 | [cnt24.png](docs/modules/cnt24.png) | — |
-| `cnt12` | 12 进制可预置计数器（初值 12） | [cnt12.png](docs/modules/cnt12.png) | — |
-| `mux_12_24` | 12/24 小时制多路选择 | [mux_12_24.png](docs/modules/mux_12_24.png) | — |
-| `key_ctrl` | 键盘处理（4×消抖 + 5 状态机） | [key_ctrl.png](docs/modules/key_ctrl.png) | [key_ctrl_internal.png](docs/modules/key_ctrl_internal.png) |
-| `alarm_reg` | 定时时间寄存器 | [alarm_reg.png](docs/modules/alarm_reg.png) | — |
-| `time_cmp` | 时钟与定时比较器 | [time_cmp.png](docs/modules/time_cmp.png) | — |
-| `stopwatch` | 秒表（百分秒/秒/分） | [stopwatch.png](docs/modules/stopwatch.png) | [stopwatch_internal.png](docs/modules/stopwatch_internal.png) |
-| `disp_sel` | 秒表/时钟切换与 BCD 分配 | [disp_sel.png](docs/modules/disp_sel.png) | — |
-| `seg7_dec` | 七段 LED 译码 | [seg7_dec.png](docs/modules/seg7_dec.png) | — |
-| `led_ctrl` | LED / 蜂鸣器控制 | [led_ctrl.png](docs/modules/led_ctrl.png) | — |
+| `clk_div` | 时钟分频：1Hz / 100Hz 使能、500Hz 音源 | [clk_div.png](docs/modules_quartus/clk_div.png) | — |
+| `debounce` | 按键消抖（20 ms） | [debounce.png](docs/modules_quartus/debounce.png) | — |
+| `cnt10` | 10 进制可预置计数器 | [cnt10.png](docs/modules_quartus/cnt10.png) | — |
+| `cnt6` | 6 进制可预置计数器 | [cnt6.png](docs/modules_quartus/cnt6.png) | — |
+| `cnt60` | 60 进制可预置计数器 | [cnt60.png](docs/modules_quartus/cnt60.png) | `cnt10`(个位) + `cnt6`(十位) 级联，个位进位作十位使能 |
+| `cnt24` | 24 进制可预置计数器 | [cnt24.png](docs/modules_quartus/cnt24.png) | — |
+| `cnt12` | 12 进制可预置计数器（初值 12） | [cnt12.png](docs/modules_quartus/cnt12.png) | — |
+| `mux_12_24` | 12/24 小时制多路选择 | [mux_12_24.png](docs/modules_quartus/mux_12_24.png) | — |
+| `key_ctrl` | 键盘处理（4×消抖 + 5 状态机） | [key_ctrl.png](docs/modules_quartus/key_ctrl.png) | 4×`debounce` + 5 态状态机（正常/校时/校分/定闹时/定闹分）+ 预置数据生成 |
+| `alarm_reg` | 定时时间寄存器 | [alarm_reg.png](docs/modules_quartus/alarm_reg.png) | — |
+| `time_cmp` | 时钟与定时比较器 | [time_cmp.png](docs/modules_quartus/time_cmp.png) | — |
+| `stopwatch` | 秒表（百分秒/秒/分） | [stopwatch.png](docs/modules_quartus/stopwatch.png) | 2×`cnt10`(百分秒) + 2×`cnt60`(秒、分) 级联 |
+| `disp_sel` | 秒表/时钟切换与 BCD 分配 | [disp_sel.png](docs/modules_quartus/disp_sel.png) | — |
+| `seg7_dec` | 七段 LED 译码 | [seg7_dec.png](docs/modules_quartus/seg7_dec.png) | — |
+| `led_ctrl` | LED / 蜂鸣器控制 | [led_ctrl.png](docs/modules_quartus/led_ctrl.png) | — |
+
+截图方法：在 Quartus 中 `File → Open` 打开 `C:\fpga_clock_v2\<模块>.bsf`（或 `digital_clock.bdf`），在 Block Editor 画布上以 `Ctrl + 鼠标滚轮` 放大到符号清晰、居中，再截取整个 Quartus 窗口。
 
 ## 顶层端口与引脚分配（按指导书第十二节）
 
@@ -129,6 +133,6 @@ quartus_pgm -c "DE-SoC [USB-1]" -m jtag -o "p;output_files/digital_clock.sof@2"
 quartus_map --generate_symbol=cnt10.vhd
 # 2) 用符号重新拼出顶层 BDF（tools\gen_bdf.ps1 中可调整布局坐标）
 powershell -ExecutionPolicy Bypass -File tools\gen_bdf.ps1
-# 3) 生成 SVG 预览
-powershell -ExecutionPolicy Bypass -File tools\render_svg.ps1
+# 3) 截图（原 docs\modules 下由脚本绘制的示意图已删除作废，全部改用 Quartus 界面真实截图）
+#    在 Quartus 中打开各 .bsf / digital_clock.bdf，Ctrl+滚轮放大居中后截整窗，存到 docs\modules_quartus\
 ```

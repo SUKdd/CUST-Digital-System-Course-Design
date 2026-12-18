@@ -1,0 +1,119 @@
+$date
+  Fri Dec 18 21:55:37 2026
+$end
+$version
+  GHDL v0
+$end
+$timescale
+  1 fs
+$end
+$scope module standard $end
+$upscope $end
+$scope module textio $end
+$upscope $end
+$scope module std_logic_1164 $end
+$upscope $end
+$scope module tb_disp_sel $end
+$var reg 8 ! hour[7:0] $end
+$var reg 8 " min[7:0] $end
+$var reg 8 # sec[7:0] $end
+$var reg 24 $ sw_q[23:0] $end
+$var reg 1 % sel $end
+$var reg 4 & d5[3:0] $end
+$var reg 4 ' d4[3:0] $end
+$var reg 4 ( d3[3:0] $end
+$var reg 4 ) d2[3:0] $end
+$var reg 4 * d1[3:0] $end
+$var reg 4 + d0[3:0] $end
+$var reg 1 , sim_end $end
+$scope module dut $end
+$var reg 8 - hour[7:0] $end
+$var reg 8 . min[7:0] $end
+$var reg 8 / sec[7:0] $end
+$var reg 24 0 sw_q[23:0] $end
+$var reg 1 1 sel $end
+$var reg 4 2 d5[3:0] $end
+$var reg 4 3 d4[3:0] $end
+$var reg 4 4 d3[3:0] $end
+$var reg 4 5 d2[3:0] $end
+$var reg 4 6 d1[3:0] $end
+$var reg 4 7 d0[3:0] $end
+$var reg 24 8 disp[23:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+b00010010 !
+b00110100 "
+b01010110 #
+b010110010101100110011001 $
+0%
+b0001 &
+b0010 '
+b0011 (
+b0100 )
+b0101 *
+b0110 +
+0,
+b00010010 -
+b00110100 .
+b01010110 /
+b010110010101100110011001 0
+01
+b0001 2
+b0010 3
+b0011 4
+b0100 5
+b0101 6
+b0110 7
+b000100100011010001010110 8
+#80000000
+1%
+b0101 &
+b1001 '
+b0101 (
+b1001 )
+b1001 *
+b1001 +
+11
+b0101 2
+b1001 3
+b0101 4
+b1001 5
+b1001 6
+b1001 7
+b010110010101100110011001 8
+#160000000
+0%
+b0001 &
+b0010 '
+b0011 (
+b0100 )
+b0101 *
+b0110 +
+01
+b0001 2
+b0010 3
+b0011 4
+b0100 5
+b0101 6
+b0110 7
+b000100100011010001010110 8
+#240000000
+1%
+b0101 &
+b1001 '
+b0101 (
+b1001 )
+b1001 *
+b1001 +
+11
+b0101 2
+b1001 3
+b0101 4
+b1001 5
+b1001 6
+b1001 7
+b010110010101100110011001 8
+#380000000
+1,

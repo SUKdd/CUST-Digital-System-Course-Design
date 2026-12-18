@@ -61,6 +61,46 @@
 
 截图方法：在 Quartus 中 `File → Open` 打开 `C:\fpga_clock_v2\<模块>.bsf`（或 `digital_clock.bdf`），在 Block Editor 画布上以 `Ctrl + 鼠标滚轮` 放大到符号清晰、居中，再截取整个 Quartus 窗口。
 
+## 仿真与波形（GHDL 仿真 + GTKWave 矢量波形）
+
+本机未安装 ModelSim / Questa（Quartus 23.1 Lite 自带的 `quartus_sim` 只是 TCL 外壳、无波形界面），因此功能仿真采用 **GHDL 6.1.0（VHDL-2008）** 运行 `sim/tb/` 下的测试平台、生成标准 VCD 波形文件（`sim/wave/*.vcd`，16 个），再用 **GTKWave 3.3.100** 以浅色主题（`tools/wave_gtk/light.gtkwaverc`，白底深绿波形）打开 VCD，通过软件自带 `File → Print To File (PostScript)` 导出矢量图，最后用 Ghostscript 10.08.1（`pdfwrite -dEPSCrop`）+ PyMuPDF 仅做页面旋转/裁白边并输出 **PDF、SVG**（矢量，可无损缩放、可直接插入报告/Word），`docs/waveforms/png/` 为同图 200 dpi 预览。
+
+- 波形内容、信号名、数值标签、时间刻度均来自 GTKWave 的打印输出（数值为十六进制，前缀 `$`，BCD 总线按半字节显示，如 `$59` 即 59 秒）
+- 生成脚本：`tools/wave_gtk/make_waveforms.py`（图清单 `FIGURES` 在脚本内；重新生成：`python tools/wave_gtk/make_waveforms.py [图名 ...]`）
+- 为便于阅读，长计数过程拆成两段（`cnt60_count`/`cnt60_wrap`、`cnt24_count`/`cnt24_preload`）；`stopwatch_*` 直接显示内部 BCD 寄存器 `cc_lo/cc_hi/ss/mm`
+- 测试平台修正：`tb_mux_12_24` 原先对 `h12/h24` 同时使用并发赋值与进程赋值（多驱动导致 VCD 出现 `X`），已改为进程内统一驱动；`tb_seg7_dec`、`tb_disp_sel`、`tb_time_cmp` 末尾增加 `sim_end` 标记等待，使最后一个数值/刻度不落在波形右边界上
+
+共 26 张（每张均有 `PDF` / `SVG` 矢量版与 `PNG` 预览）：
+
+| 波形图（链接为 PDF，矢量 SVG 见 `docs/waveforms/<同名>.svg`，PNG 预览见 `docs/waveforms/png/<同名>.png`） | 对应 VCD | 内容 |
+|---|---|---|
+| [clk_div](docs/waveforms/clk_div.pdf) | `tb_clk_div` | 0~20 ms 全程：`EN_100HZ` 每 10 ms 一个 20 ns 使能脉冲；`TONE` 每 1 ms 翻转（500 Hz） |
+| [clk_div_1s](docs/waveforms/clk_div_1s.pdf) | `tb_clk_div` | t = 1 s 附近 2.2 µs 放大：`EN_1HZ` 单周期脉冲与 `EN_100HZ` 同沿出现，`TONE` 同步翻转 |
+| [clk_div_pause](docs/waveforms/clk_div_pause.pdf) | `tb_clk_div_pause` | 同一 1 s 窗口，`PAUSE=1` 时 `EN_1HZ` 保持 0（暂停走时），`EN_100HZ`/`TONE` 不受影响 |
+| [debounce](docs/waveforms/debounce.pdf) | `tb_debounce` | 0~70 ms 全程：抖动被滤除；稳定按下 20 ms 后输出单周期 `KEY_P`（22 ms、67 ms 附近），松开不产生脉冲 |
+| [debounce_glitch](docs/waveforms/debounce_glitch.pdf) | `tb_debounce` | 0.4~2.2 ms 放大：`KEY_N` 3 次抖动毛刺均短于 20 ms，`KEY_P` 始终为 0 |
+| [debounce_pulse](docs/waveforms/debounce_pulse.pdf) | `tb_debounce` | t ≈ 22 ms 放大：消抖计满 20 ms 后 `KEY_P` 输出 1 个时钟周期脉冲 |
+| [debounce_release](docs/waveforms/debounce_release.pdf) | `tb_debounce` | t = 25 ms 放大：`KEY_N` 释放回高，`KEY_P` 保持 0 |
+| [cnt10](docs/waveforms/cnt10.pdf) | `tb_cnt10` | 0~9 循环计数，`Q=9` 且 `EN=1` 时 `COUT=1`；`LOAD` 同步预置优先（装入 5） |
+| [cnt6](docs/waveforms/cnt6.pdf) | `tb_cnt6` | 0~5 循环计数，`Q=5` 且 `EN=1` 时 `COUT=1`；`LOAD` 同步预置 3 |
+| [cnt60_count](docs/waveforms/cnt60_count.pdf) | `tb_cnt60` | 计数段 00~20：个位 `cnt10` 逢 9 进位使能十位 `cnt6`（BCD 显示） |
+| [cnt60_wrap](docs/waveforms/cnt60_wrap.pdf) | `tb_cnt60` | 59→00 回绕、`COUT` 进位，1410 ns 同步预置 57 后 57→58→59→00→01 |
+| [cnt24_count](docs/waveforms/cnt24_count.pdf) | `tb_cnt24` | 计数段 00~20，`Q=23` 且 `EN=1` 时 `COUT=1` |
+| [cnt24_preload](docs/waveforms/cnt24_preload.pdf) | `tb_cnt24` | 710 ns 同步预置 23，750 ns 回绕到 00 并重新计数 |
+| [cnt12](docs/waveforms/cnt12.pdf) | `tb_cnt12` | 上电 12 → 01 → … → 12 循环（12 进制）；450 ns 同步预置 05 |
+| [stopwatch_start](docs/waveforms/stopwatch_start.pdf) | `tb_stopwatch` | `RUN=1` 后每个 `EN_100HZ` 脉冲百分秒加 1：`cc_lo` 0→9 进位 `cc_hi`，再进位 `ss`、`mm` |
+| [stopwatch_pause](docs/waveforms/stopwatch_pause.pdf) | `tb_stopwatch` | 99→00 进位；`RUN=0` 时 `cc_lo/cc_hi/ss/mm` 保持，`RUN=1` 后继续计数 |
+| [stopwatch_reset](docs/waveforms/stopwatch_reset.pdf) | `tb_stopwatch` | `RESET=1` 期间同步清零为 00:00:00，125300 ns 释放后重新计数 |
+| [time_cmp](docs/waveforms/time_cmp.pdf) | `tb_time_cmp` | `CUR_H/CUR_M` 与 `SET_H/SET_M` 逐项比较，仅 12:35 = 12:35 时 `EQ=1` |
+| [mux_12_24](docs/waveforms/mux_12_24.pdf) | `tb_mux_12_24` | `SEL=0` 选 `H24`（23），`SEL=1` 选 `H12`（11 / 07）；未选中一路变化不影响输出 |
+| [seg7_dec](docs/waveforms/seg7_dec.pdf) | `tb_seg7_dec` | BCD 0~F 依次输入，`SEG[6:0]` 输出共阳极低有效七段码（0→$40、1→$79 … A~F→$7F 灭灯） |
+| [disp_sel](docs/waveforms/disp_sel.pdf) | `tb_disp_sel` | `SEL=0` 输出时钟 12:34:56 的 `D5~D0`，`SEL=1` 输出秒表 59:59:99 的 `D5~D0` |
+| [alarm_reg](docs/waveforms/alarm_reg.pdf) | `tb_alarm_reg` | `LOAD_AH/LOAD_AM` 同步装入定时小时/分钟（07、30、12、45）；无 LOAD 时输入变化不影响输出 |
+| [led_ctrl](docs/waveforms/led_ctrl.pdf) | `tb_led_ctrl` | `EQ=1` 时 `LED=1`、`BEEP` 输出 `TONE`（500 Hz 方波）；`EQ=0` 时 `LED=0`、`BEEP=0` |
+| [key_ctrl_mode](docs/waveforms/key_ctrl_mode.pdf) | `tb_key_ctrl` | 0~594.1 ms 全程：`KEY0` 循环切模式，`KEY1` 切 `PAUSE`/发 LOAD，`KEY2` 启停秒表，`KEY3` 发 `SW_RESET` |
+| [key_ctrl_load](docs/waveforms/key_ctrl_load.pdf) | `tb_key_ctrl` | 0~594.1 ms 全程：各设置态 `LOAD_*` 单周期脉冲与对应 `DIN_*`（23/11/12、59 等） |
+| [key_ctrl_pulse](docs/waveforms/key_ctrl_pulse.pdf) | `tb_key_ctrl` | t = 64.1 ms 附近 103 ns 放大：`LOAD_H` 单周期脉冲，`DIN_H=23`、`DIN_H12=11` |
+
 ## 顶层端口与引脚分配（按指导书第十二节）
 
 | 端口 | 功能 | 引脚 | 说明 |

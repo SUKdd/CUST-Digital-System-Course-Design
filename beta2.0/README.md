@@ -35,6 +35,28 @@
 - 连接采用带网络名的导线（如 `EN_1HZ`、`CO_SEC`、`H24[7..0]`、`D5[3..0]`），与 Quartus 原理图编辑器中的“网络标号”等价
 - `docs/top_schematic.svg` 是该 BDF 的只读渲染预览
 
+## 各模块原理图（可直接放入设计报告）
+
+`docs/modules/` 下为每个模块单独生成的模块原理图（按对应 `.bsf` 符号渲染，PNG 1500 px 宽，可直接插入 Word 报告）；打包下载：`docs/module_pngs.zip`。层次化模块另附内部结构图。
+
+| 模块 | 功能 | 模块原理图（符号） | 内部结构图 |
+|---|---|---|---|
+| `clk_div` | 时钟分频：1Hz / 100Hz 使能、500Hz 音源 | [clk_div.png](docs/modules/clk_div.png) | — |
+| `debounce` | 按键消抖（20 ms） | [debounce.png](docs/modules/debounce.png) | — |
+| `cnt10` | 10 进制可预置计数器 | [cnt10.png](docs/modules/cnt10.png) | — |
+| `cnt6` | 6 进制可预置计数器 | [cnt6.png](docs/modules/cnt6.png) | — |
+| `cnt60` | 60 进制可预置计数器 | [cnt60.png](docs/modules/cnt60.png) | [cnt60_internal.png](docs/modules/cnt60_internal.png) |
+| `cnt24` | 24 进制可预置计数器 | [cnt24.png](docs/modules/cnt24.png) | — |
+| `cnt12` | 12 进制可预置计数器（初值 12） | [cnt12.png](docs/modules/cnt12.png) | — |
+| `mux_12_24` | 12/24 小时制多路选择 | [mux_12_24.png](docs/modules/mux_12_24.png) | — |
+| `key_ctrl` | 键盘处理（4×消抖 + 5 状态机） | [key_ctrl.png](docs/modules/key_ctrl.png) | [key_ctrl_internal.png](docs/modules/key_ctrl_internal.png) |
+| `alarm_reg` | 定时时间寄存器 | [alarm_reg.png](docs/modules/alarm_reg.png) | — |
+| `time_cmp` | 时钟与定时比较器 | [time_cmp.png](docs/modules/time_cmp.png) | — |
+| `stopwatch` | 秒表（百分秒/秒/分） | [stopwatch.png](docs/modules/stopwatch.png) | [stopwatch_internal.png](docs/modules/stopwatch_internal.png) |
+| `disp_sel` | 秒表/时钟切换与 BCD 分配 | [disp_sel.png](docs/modules/disp_sel.png) | — |
+| `seg7_dec` | 七段 LED 译码 | [seg7_dec.png](docs/modules/seg7_dec.png) | — |
+| `led_ctrl` | LED / 蜂鸣器控制 | [led_ctrl.png](docs/modules/led_ctrl.png) | — |
+
 ## 顶层端口与引脚分配（按指导书第十二节）
 
 | 端口 | 功能 | 引脚 | 说明 |

@@ -1,0 +1,158 @@
+# Quartus II project settings: 多功能电子时钟 beta2.0（传统模块化 + 顶层原理图 BDF）
+# 目标板：DE1-SoC（Cyclone V SE 5CSEMA5F31C6）
+# 引脚按《数字系统课程设计指导书》第十二节 FPGA 引脚分配表
+set_global_assignment -name FAMILY "Cyclone V"
+set_global_assignment -name DEVICE 5CSEMA5F31C6
+set_global_assignment -name TOP_LEVEL_ENTITY digital_clock
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION "17.1.0 Lite Edition"
+set_global_assignment -name LAST_QUARTUS_VERSION "23.1std.1 Lite Edition"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+
+# ---- 模块源码（VHDL）----
+set_global_assignment -name VHDL_FILE clk_div.vhd
+set_global_assignment -name VHDL_FILE debounce.vhd
+set_global_assignment -name VHDL_FILE cnt10.vhd
+set_global_assignment -name VHDL_FILE cnt6.vhd
+set_global_assignment -name VHDL_FILE cnt60.vhd
+set_global_assignment -name VHDL_FILE cnt24.vhd
+set_global_assignment -name VHDL_FILE cnt12.vhd
+set_global_assignment -name VHDL_FILE mux_12_24.vhd
+set_global_assignment -name VHDL_FILE seg7_dec.vhd
+set_global_assignment -name VHDL_FILE key_ctrl.vhd
+set_global_assignment -name VHDL_FILE stopwatch.vhd
+set_global_assignment -name VHDL_FILE disp_sel.vhd
+set_global_assignment -name VHDL_FILE time_cmp.vhd
+set_global_assignment -name VHDL_FILE alarm_reg.vhd
+set_global_assignment -name VHDL_FILE led_ctrl.vhd
+
+# ---- 顶层原理图（Block Diagram/Schematic File）----
+set_global_assignment -name BDF_FILE digital_clock.bdf
+
+# ---- 时序约束 ----
+set_global_assignment -name SDC_FILE digital_clock.sdc
+
+# ---- 引脚分配（指导书第十二节）----
+# 1 全局时钟
+set_location_assignment PIN_AF14 -to CLK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLK
+
+# 9 独立按键 KEY0~KEY3
+set_location_assignment PIN_AA14 -to KEY0
+set_location_assignment PIN_AA15 -to KEY1
+set_location_assignment PIN_W15  -to KEY2
+set_location_assignment PIN_Y16  -to KEY3
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY0
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY1
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY2
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY3
+
+# 10 拨码开关 SW0、SW1
+set_location_assignment PIN_AB12 -to SW0
+set_location_assignment PIN_AC12 -to SW1
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW0
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW1
+
+# 2 第一个数码管 HEX0（秒个位）
+set_location_assignment PIN_AE26 -to HEX0[0]
+set_location_assignment PIN_AE27 -to HEX0[1]
+set_location_assignment PIN_AE28 -to HEX0[2]
+set_location_assignment PIN_AG27 -to HEX0[3]
+set_location_assignment PIN_AF28 -to HEX0[4]
+set_location_assignment PIN_AG28 -to HEX0[5]
+set_location_assignment PIN_AH28 -to HEX0[6]
+# 3 第二个数码管 HEX1（秒十位）
+set_location_assignment PIN_AJ29 -to HEX1[0]
+set_location_assignment PIN_AH29 -to HEX1[1]
+set_location_assignment PIN_AH30 -to HEX1[2]
+set_location_assignment PIN_AG30 -to HEX1[3]
+set_location_assignment PIN_AF29 -to HEX1[4]
+set_location_assignment PIN_AF30 -to HEX1[5]
+set_location_assignment PIN_AD27 -to HEX1[6]
+# 4 第三个数码管 HEX2（分个位）
+set_location_assignment PIN_AB23 -to HEX2[0]
+set_location_assignment PIN_AE29 -to HEX2[1]
+set_location_assignment PIN_AD29 -to HEX2[2]
+set_location_assignment PIN_AC28 -to HEX2[3]
+set_location_assignment PIN_AD30 -to HEX2[4]
+set_location_assignment PIN_AC29 -to HEX2[5]
+set_location_assignment PIN_AC30 -to HEX2[6]
+# 5 第四个数码管 HEX3（分十位）
+set_location_assignment PIN_AD26 -to HEX3[0]
+set_location_assignment PIN_AC27 -to HEX3[1]
+set_location_assignment PIN_AD25 -to HEX3[2]
+set_location_assignment PIN_AC25 -to HEX3[3]
+set_location_assignment PIN_AB28 -to HEX3[4]
+set_location_assignment PIN_AB25 -to HEX3[5]
+set_location_assignment PIN_AB22 -to HEX3[6]
+# 6 第五个数码管 HEX4（时个位）
+set_location_assignment PIN_AA24 -to HEX4[0]
+set_location_assignment PIN_Y23  -to HEX4[1]
+set_location_assignment PIN_Y24  -to HEX4[2]
+set_location_assignment PIN_W22  -to HEX4[3]
+set_location_assignment PIN_W24  -to HEX4[4]
+set_location_assignment PIN_V23  -to HEX4[5]
+set_location_assignment PIN_W25  -to HEX4[6]
+# 7 第六个数码管 HEX5（时十位）
+set_location_assignment PIN_V25  -to HEX5[0]
+set_location_assignment PIN_AA28 -to HEX5[1]
+set_location_assignment PIN_Y27  -to HEX5[2]
+set_location_assignment PIN_AB27 -to HEX5[3]
+set_location_assignment PIN_AB26 -to HEX5[4]
+set_location_assignment PIN_AA26 -to HEX5[5]
+set_location_assignment PIN_AA25 -to HEX5[6]
+# 8 蜂鸣器
+set_location_assignment PIN_AE18 -to BEEP
+# 闹钟指示 LED（指导书要求“触发指示 LED”，使用板载 LEDR0）
+set_location_assignment PIN_V16 -to LED_ALARM
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX0[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX0[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX0[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX0[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX0[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX0[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX0[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX1[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX1[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX1[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX1[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX1[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX1[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX1[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX2[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX2[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX2[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX2[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX2[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX2[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX2[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX3[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX3[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX3[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX3[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX3[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX3[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX3[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX4[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX4[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX4[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX4[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX4[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX4[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX4[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX5[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX5[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX5[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX5[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX5[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX5[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HEX5[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to BEEP
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LED_ALARM
+
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"

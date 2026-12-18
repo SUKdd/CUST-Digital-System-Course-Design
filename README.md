@@ -6,6 +6,12 @@
 
 课程任务书与报告模板见 [`docs/`](docs/)。
 
+> **版本说明**
+> - **beta2.0**（目录 [`beta2.0/`](beta2.0/README.md)）：按指导书“传统模块化 + 原理图”方法重做——10/6/60/24/12 进制可预置计数器、12/24 选择、七段译码、键盘处理、秒表与时钟切换、比较、LED 控制等独立 VHDL 模块 + 各模块 `.bsf` 符号 + **顶层原理图 `digital_clock.bdf`**；引脚严格按指导书第十二节（6 数码管静态驱动、蜂鸣器 AE18、KEY0~3、SW0/SW1），上电即走时、12 小时制初值正确。**推荐用于课程答辩/报告**。
+> - 根目录（下文）：beta1，行为级紧凑实现 + `de1soc_top` VHDL 顶层适配，适合在 DE1-SoC 上快速验证（使用 SW0~SW2、SW9 复位、LEDR0~4）。
+
+![beta2.0 顶层原理图](beta2.0/docs/top_schematic.svg)
+
 ## 功能特性
 
 - **走时**：24 小时制时、分、秒计数；50 MHz 单时钟域 + 时钟使能（`clk_div` 产生 1 Hz / 100 Hz / 1 kHz 单拍使能），无多时钟域
@@ -23,14 +29,21 @@
 
 ```
 .
-├── digital_clock.qpf            Quartus 工程文件（工程名 digital_clock）
-├── digital_clock.qsf            器件 / 顶层 / 源文件 / 全部引脚约束（DE1-SoC）
+├── digital_clock.qpf            beta1：Quartus 工程文件（工程名 digital_clock）
+├── digital_clock.qsf            beta1：器件 / 顶层 / 源文件 / 全部引脚约束（DE1-SoC）
 ├── de1soc_top.sdc               50 MHz 时钟约束（SDC）
-├── *.vhd                        VHDL 源码（13 个，见下表）
+├── *.vhd                        beta1：VHDL 源码（13 个，见下表）
 ├── output_files/
-│   └── digital_clock.sof        已编译好的烧录文件（5CSEMA5F31C6，Quartus 23.1 生成）
+│   └── digital_clock.sof        beta1：已编译好的烧录文件（5CSEMA5F31C6）
+├── beta2.0/                     beta2.0：传统模块化 + 顶层原理图（BDF）版本，见 beta2.0/README.md
+│   ├── digital_clock.bdf        顶层原理图（18 个模块符号）
+│   ├── *.vhd / *.bsf            15 个模块源码及对应符号
+│   ├── digital_clock.qpf/.qsf/.sdc、output_files/digital_clock.sof
+│   ├── docs/top_schematic.svg   原理图只读预览
+│   └── tools/                   生成 BDF 与渲染 SVG 的脚本
 └── docs/
     ├── 数字系统课程设计指导书.pdf
+    ├── fpga实验指导书.pdf
     └── 数字系统课程设计.pdf
 ```
 
